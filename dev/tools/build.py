@@ -40,6 +40,7 @@ rep('</style></head><body>', '</style>\n' + head + '</head><body>')
 
 os.makedirs(out, exist_ok=True)
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h)
+shutil.copy(os.path.join(os.path.dirname(os.path.abspath(game)), 'sprout3d.js'), os.path.join(out, 'sprout3d.js'))
 files = ['supabase.js', 'shim.js', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png']
 for f in files: shutil.copy(os.path.join(src, f), os.path.join(out, f))
 
@@ -51,7 +52,7 @@ manifest = {"name": "Sprout Hollow", "short_name": "Sprout Hollow", "description
             {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]}
 json.dump(manifest, open(os.path.join(out, 'manifest.webmanifest'), 'w'), indent=1)
 
-allf = ['./', 'index.html', 'manifest.webmanifest'] + files
+allf = ['./', 'index.html', 'manifest.webmanifest', 'sprout3d.js'] + files
 hh = hashlib.sha1()
 for f in allf[1:]: hh.update(open(os.path.join(out, f), 'rb').read())
 ver = hh.hexdigest()[:10]

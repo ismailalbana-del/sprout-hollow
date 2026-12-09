@@ -1,5 +1,5 @@
 // Sprout Hollow offline cache. Network first for the page so updates arrive; cache as fallback.
-const C='sprout-3051ef367f',FILES=["./", "index.html", "manifest.webmanifest", "supabase.js", "shim.js", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
+const C='sprout-9775e216e6',FILES=["./", "index.html", "manifest.webmanifest", "sprout3d.js", "supabase.js", "shim.js", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png"];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);

@@ -139,11 +139,24 @@
     return api;
   }
 
+  /* ---------- auth: passwords are checked on the server, saves are private ---------- */
+  async function makeAuth() {
+    const rpc = async (fn, args) => { const { data, error } = await sb.rpc(fn, args); if (error) throw error; return data };
+    try { await rpc('acc_salt', { p_u: '__probe__' }) } catch (e) { return null } // server not upgraded yet: game falls back to the old way
+    return {
+      salt: u => rpc('acc_salt', { p_u: u }),
+      signup: (u, salt, h, s) => rpc('acc_signup', { p_u: u, p_salt: salt, p_h: h, p_s: s || '' }),
+      login: (u, h) => rpc('acc_login', { p_u: u, p_h: h }),
+      save: async (u, h, s, t) => { const ok = await rpc('acc_save', { p_u: u, p_h: h, p_s: s, p_t: t }); if (!ok) throw new Error('save refused') }
+    };
+  }
+
   const caps = {};
   window.claude = {
     use(n) {
       if (!sb) return Promise.resolve(null);
       if (n === 'db') return caps.db || (caps.db = Promise.resolve(makeDb()));
+      if (n === 'auth') return caps.auth || (caps.auth = makeAuth().catch(() => null));
       if (n === 'room') return caps.room || (caps.room = makeRoom().catch(() => null));
       return Promise.resolve(null); // 'user' (Claude login) does not exist on the web build
     }
