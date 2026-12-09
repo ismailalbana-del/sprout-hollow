@@ -15,7 +15,7 @@ drop policy if exists "docs read" on public.docs;
 drop policy if exists "docs insert" on public.docs;
 drop policy if exists "docs update" on public.docs;
 create policy "docs read" on public.docs for select to anon, authenticated using (true);
-create policy "docs insert" on public.docs for insert to anon, authenticated with check (true);
+create policy "docs insert" on public.docs for insert to anon, authenticated with check (col = 'rare' or (data->>'u') = id);
 create policy "docs update" on public.docs for update to anon, authenticated using (true) with check (col = 'rare' or (data->>'u') = id);
 
 -- Stamps the time, and stops anyone from swapping out an account's password.
