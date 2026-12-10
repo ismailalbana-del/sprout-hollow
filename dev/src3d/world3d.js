@@ -229,48 +229,90 @@ export function create(canvas, G) {
     const lil = lb.mesh(); lil.castShadow = false; scene.add(lil); return { m, lil } })();
 
   const starGeo = (() => { const s = new THREE.Shape(); for (let k = 0; k < 10; k++) { const rad = k % 2 ? 0.42 : 1, an = -Math.PI / 2 + k * Math.PI / 5; k ? s.lineTo(Math.cos(an) * rad, Math.sin(an) * rad) : s.moveTo(Math.cos(an) * rad, Math.sin(an) * rad) } const g = new THREE.ExtrudeGeometry(s, { depth: 0.4, bevelEnabled: false }); g.translate(0, 0, -0.2); return g })();
-  /* ---------- characters: chibi vinyl-toy gardener ---------- */
-  const VCtoy = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0 });
-  const VCeye = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.06, metalness: 0 });
-  const lathe = pts => new THREE.LatheGeometry(pts.slice().reverse().map(p => new THREE.Vector2(p[0], p[1])), 22);
-  const bobGeo = new THREE.SphereGeometry(1, 22, 12, Math.PI / 2 + 0.8, Math.PI * 2 - 1.6, 0, Math.PI * 0.74);
-  const capGeo = (a) => new THREE.SphereGeometry(1, 20, 12, 0, Math.PI * 2, 0, Math.PI * a);
-  const halfLo = new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
-  const ringGeo = new THREE.TorusGeometry(1, 0.035, 6, 22, Math.PI), PINK = '#ff5e8a';
+  /* ---------- characters: sculpted designer-vinyl gardener ---------- */
+  const VCtoy = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72, metalness: 0 });
+  const VCeye = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.16, metalness: 0 });
+  const PINK = '#ff5e8a', GOLD = '#f2c23a', TAU = Math.PI * 2, HPI = Math.PI / 2;
+  const hiS = new THREE.SphereGeometry(1, 30, 20), trimT = new THREE.TorusGeometry(1, 0.03, 5, 32), bandT = new THREE.TorusGeometry(1, 0.035, 4, 24, Math.PI);
+  // lathe with crisp creases: pass several profile runs (top to bottom); each run is smooth, the joins are sharp
+  const lathe1 = (pts, seg, p0, pl) => new THREE.LatheGeometry(pts.slice().reverse().map(p => new THREE.Vector2(p[0], p[1])), seg || 26, p0 || 0, pl == null ? TAU : pl);
+  const lathe = (runs, seg, p0, pl) => Array.isArray(runs[0][0]) ? mergeGeometries(runs.map(r => lathe1(r, seg, p0, pl)), false) : lathe1(runs, seg, p0, pl);
+  const crisp = g => { const n = g.index ? g.toNonIndexed() : g; n.computeVertexNormals(); return n };
+  const band = (r, yT, yB, d) => { d = d || 0.02; return lathe([[[r - d, yT], [r, yT - 0.004]], [[r, yT - 0.004], [r, yB + 0.004]], [[r, yB + 0.004], [r - d, yB]]]) };
+  const mkShape = pts => { const s = new THREE.Shape(); pts.forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1])); return s };
+  const ext = (pts, depth, bs, bt, seg) => { bs = bs == null ? 0.01 : bs; const g = new THREE.ExtrudeGeometry(mkShape(pts), { depth, bevelEnabled: bs > 0, bevelSize: bs, bevelThickness: bt == null ? bs : bt, bevelSegments: seg || 2 }); g.translate(0, 0, -depth / 2); return g };
+  const rr = (w, h, r) => { const o = [], n = 4; for (const [cx, cy, a0] of [[w / 2 - r, h / 2 - r, 0], [-w / 2 + r, h / 2 - r, HPI], [-w / 2 + r, -h / 2 + r, Math.PI], [w / 2 - r, -h / 2 + r, 3 * HPI]]) for (let i = 0; i <= n; i++) { const a = a0 + i / n * HPI; o.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]) } return o };
+  const dens = (pts, m) => { const o = []; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / m)); for (let k = 0; k < n; k++) o.push([p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n]) }); return o };
+  const HR = [0.4, 0.375, 0.37];
+  // flat bevelled lock (ExtrudeGeometry) bent onto the head: shape x = angle round the head, y = elevation, both in radians
+  const lock = (pts, base, depth) => { const g = ext(dens(pts, 0.16), depth || 0.02, 0.022, 0.01, 1), p = g.attributes.position; g.translate(0, 0, (depth || 0.02) / 2);
+    for (let i = 0; i < p.count; i++) { const th = p.getX(i), el = p.getY(i), k = (base == null ? 0.03 : base) + p.getZ(i); p.setXYZ(i, (HR[0] + k) * Math.cos(el) * Math.sin(th), (HR[1] + k) * Math.sin(el), (HR[2] + k) * Math.cos(el) * Math.cos(th)) }
+    g.computeVertexNormals(); return g };
+  // sculpted hair cap: follows the head from the crown down to hem(angle); below the ears it hangs straight
+  const tri = x => Math.abs((((x / Math.PI) % 2) + 2) % 2 - 1), sst = (a, e0, e1) => { const t = Math.min(1, Math.max(0, (a - e0) / (e1 - e0))); return t * t * (3 - 2 * t) };
+  function shell(hem, o) { o = o || {}; const NT = 96, NV = o.nv || 14, t = 0.032, L = o.L || 0.6, fl = o.flare || 0, pos = [], idx = [], rim = [];
+    const P = (th, pol, k) => { const rd = 1 + (o.ridge || 0.02) * Math.abs(Math.sin(th * (o.nr || 5.5))) * Math.min(1, pol * 1.4); let h, y; if (pol <= HPI) { h = Math.sin(pol); y = (HR[1] + k) * Math.cos(pol) } else { const d = pol - HPI; h = 1 + fl * d + (o.wave ? o.wave * Math.sin(d * 8 + th * 3) * Math.min(1, d * 2) : 0); y = -d * L } return [(HR[0] + k) * h * rd * Math.sin(th), y, (HR[2] + k) * h * rd * Math.cos(th)] };
+    for (let i = 0; i <= NT; i++) { const th = Math.PI + i / NT * TAU, hm = hem(Math.atan2(Math.sin(th), Math.cos(th))); for (let j = 0; j <= NV; j++) pos.push(...P(th, hm * j / NV, t)); rim.push(P(th, hm, t), P(th, hm, -0.004)) }
+    for (let i = 0; i < NT; i++) for (let j = 0; j < NV; j++) { const a = i * (NV + 1) + j, b = a + 1, c = a + NV + 1, d = c + 1; idx.push(a, b, c, c, b, d) }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+    const nm = g.attributes.normal; for (let j = 0; j <= NV; j++) { const a = j, b = NT * (NV + 1) + j, x = nm.getX(a) + nm.getX(b), y = nm.getY(a) + nm.getY(b), z = nm.getZ(a) + nm.getZ(b), l = Math.hypot(x, y, z) || 1; nm.setXYZ(a, x / l, y / l, z / l); nm.setXYZ(b, x / l, y / l, z / l) }
+    const rp = []; for (let i = 0; i < NT; i++) { const o0 = rim[i * 2], i0 = rim[i * 2 + 1], o1 = rim[i * 2 + 2], i1 = rim[i * 2 + 3]; rp.push(...o0, ...i0, ...o1, ...o1, ...i0, ...i1) }
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3)); rg.computeVertexNormals();
+    return mergeGeometries([g.toNonIndexed(), rg], false) }
+  // tapered strand that follows a curve and ends in a point
+  function horn(pts, r, sides) { sides = sides || 10; const cv = new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], p[2]))), N = Math.max(4, pts.length * 4), fr = cv.computeFrenetFrames(N, false), pos = [], idx = [];
+    for (let i = 0; i <= N; i++) { const u = i / N, c = cv.getPointAt(u), rad = r * (0.62 + 0.38 * Math.sin(Math.PI * Math.min(1, u * 1.5) * 0.9)) * (1 - u * u * u) + 0.002; for (let s = 0; s < sides; s++) { const a = s / sides * TAU, nx = Math.cos(a) * rad, bx = Math.sin(a) * rad; pos.push(c.x + fr.normals[i].x * nx + fr.binormals[i].x * bx, c.y + fr.normals[i].y * nx + fr.binormals[i].y * bx, c.z + fr.normals[i].z * nx + fr.binormals[i].z * bx) } }
+    for (let i = 0; i < N; i++) for (let s = 0; s < sides; s++) { const a = i * sides + s, b = i * sides + (s + 1) % sides, c = a + sides, d = b + sides; idx.push(a, c, b, b, c, d) }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g.toNonIndexed() }
+  const footPts = (k, cut) => { const o = []; for (let i = 0; i < 20; i++) { const a = i / 20 * TAU, p = [Math.cos(a) * (0.086 + 0.014 * Math.sin(a)) * k, Math.sin(a) * 0.15 * k]; if (cut == null || p[1] > cut) o.push(p) } return o };
+  const bowPts = [[0, 0.025], [0.15, 0.09], [0.172, 0], [0.15, -0.09], [0, -0.025], [-0.15, -0.09], [-0.172, 0], [-0.15, 0.09]];
+  const HEM = { up: [56, 88, 118, 0.75, 1.15], bob: [54, 122, 122, 0.82, 0.98], long: [54, 142, 142, 0.82, 1.0], short: [57, 80, 114, 0.7, 1.2] };
+  const hemFn = (k, za, zn, all) => { const [F, S, Bk, fa, fb] = HEM[k], D = Math.PI / 180; return th => { const a = Math.abs(th), fw = sst(a, fa, fb); let v = F + (S - F) * fw; v += (Bk - v) * sst(a, 1.9, 2.6); return (v + (za || 0) * (tri(th * (zn || 9)) - 0.5) * (all ? 1 : 1 - fw * 0.75)) * D } };
   function makeChar(L) {
     L = L || {}; const sk = SKIN[L.sk] || SKIN[1], hc = HAIRC[L.hc] || HAIRC[0], c1 = CLOTH[L.c1] || CLOTH[0], c2 = CLOTH[L.c2] || CLOTH[9], sc = CLOTH[L.sc] || CLOTH[10];
     const of = L.of | 0, hs = L.hs | 0, sh = L.sh | 0, ac = L.ac | 0, ex = L.ex | 0, g = new THREE.Group(), white = '#ffffff';
-    const dk = (c, k) => col(c).multiplyScalar(k), pants = of === 0 || of === 3, legC = of === 0 ? c1 : of === 3 ? c2 : sk, longSl = of === 2 || of === 3;
+    const dk = (c, k) => col(c).multiplyScalar(k), pants = of === 0 || of === 3, legC = of === 0 ? c1 : c2, longSl = of === 2 || of === 3, SZ = 0.82;
     // legs and shoes, pivot at the hip
-    const leg = side => { const b = new B(), y = -0.37; b.add(GEO.cap, legC, 0, -0.17, 0, 0.09, 0.115, 0.09);
-      if (!pants && sh === 1) b.add(GEO.cyl, white, 0, -0.26, 0, 0.094, 0.08, 0.094);
-      if (sh === 0) { b.add(GEO.sph, sc, 0, y, 0.04, 0.118, 0.088, 0.175); b.add(GEO.sph, white, 0, y - 0.05, 0.04, 0.124, 0.04, 0.182); b.add(GEO.sph, white, 0, y - 0.005, 0.16, 0.085, 0.06, 0.06); b.add(GEO.box, white, 0, y + 0.07, 0.08, 0.09, 0.02, 0.07, 0.5); b.add(GEO.cyl, dk(sc, 0.8), 0, y + 0.085, -0.02, 0.098, 0.05, 0.098) }
-      else if (sh === 1) { b.add(GEO.sph, sc, 0, y - 0.008, 0.04, 0.112, 0.075, 0.17); b.add(GEO.sph, '#2b1d1d', 0, y - 0.055, 0.04, 0.115, 0.028, 0.172); b.add(GEO.box, sc, 0, y + 0.06, 0.0, 0.21, 0.03, 0.04); b.add(GEO.lo, '#ffd84d', side * 0.1, y + 0.06, 0.012, 0.02) }
-      else { b.add(GEO.sph, sc, 0, y, 0.04, 0.122, 0.092, 0.178); b.add(GEO.sph, '#3a2a22', 0, y - 0.055, 0.04, 0.127, 0.035, 0.184); b.add(GEO.cyl, sc, 0, y + 0.13, 0, 0.108, 0.2, 0.108); b.add(GEO.tor, dk(sc, 0.72), 0, y + 0.225, 0, 0.105, 0.105, 0.22, Math.PI / 2); b.add(GEO.box, dk(sc, 0.72), 0, y + 0.12, 0.105, 0.03, 0.16, 0.012) }
+    const leg = side => { const b = new B(), fz = 0.045, soleC = sh === 0 ? white : sh === 1 ? '#2b1d1d' : '#3a2a22';
+      if (pants) { b.add(lathe([[[0.109, 0.02], [0.105, -0.2], [0.101, -0.3]]]), legC); b.add(band(0.109, -0.295, -0.335), dk(legC, 0.84)) }
+      else { b.add(lathe([[[0.083, 0], [0.078, -0.34]]]), sk); if (sh === 1) { b.add(lathe([[[0.087, -0.21], [0.085, -0.34]]]), white); b.add(band(0.092, -0.2, -0.228, 0.012), white) } }
+      b.add(ext(footPts(1), 0.03, 0.012, 0.006), soleC, 0, -0.436, fz, 1, 1, 1, HPI);
+      if (sh === 1) { b.add(ext(footPts(0.86), 0.022, 0.026, 0.024, 3), sc, 0, -0.39, fz, 1, 1, 1, HPI); b.add(band(0.093, -0.3, -0.326, 0.012), sc); b.add(GEO.cyl, GOLD, side * 0.094, -0.313, 0, 0.016, 0.012, 0.016, 0, 0, HPI) }
+      else { b.add(ext(footPts(0.86), 0.05, 0.026, 0.026, 3), sc, 0, -0.372, fz, 1, 1, 1, HPI);
+        if (sh === 0) { b.add(ext(footPts(0.88, 0.055), 0.04, 0.028, 0.026, 3), white, 0, -0.378, fz, 1, 1, 1, HPI); b.add(band(0.1, -0.292, -0.325, 0.014), dk(sc, 0.8)); b.add(ext(rr(0.075, 0.08, 0.02), 0.014, 0.006), white, 0, -0.318, 0.09, 1, 1, 1, -0.9); for (const z of [0.075, 0.108]) b.add(GEO.box, '#e9e9ee', 0, -0.303 - (z - 0.075) * 0.55, z + 0.012, 0.085, 0.012, 0.014, -0.9) }
+        else { b.add(lathe([[[0.099, -0.17], [0.104, -0.345]]]), sc); b.add(band(0.108, -0.165, -0.2, 0.014), dk(sc, 0.74)); b.add(GEO.box, dk(sc, 0.74), 0, -0.26, 0.1, 0.03, 0.15, 0.012); for (let i = 0; i < 3; i++) b.add(GEO.box, '#e9e2d0', 0, -0.215 - i * 0.045, 0.106, 0.055, 0.01, 0.008); b.add(ext(footPts(1, -0.2).filter(p => p[1] < -0.03), 0.02, 0.01, 0.004), soleC, 0, -0.452, fz, 1, 1, 1, HPI) } }
       const m = b.mesh(VCtoy); m.position.set(side * 0.108, 0.46, 0); g.add(m); return m };
     const legL = leg(-1), legR = leg(1);
-    // torso and outfit
-    const tb = new B(); tb.add(GEO.cyl, sk, 0, 0.9, 0, 0.075, 0.1, 0.075);
-    if (of === 0) { tb.add(GEO.sph, c2, 0, 0.66, 0, 0.23, 0.25, 0.19); tb.add(GEO.sph, c1, 0, 0.54, 0, 0.243, 0.17, 0.203); tb.add(GEO.box, c1, 0, 0.7, 0.165, 0.23, 0.2, 0.06); tb.add(GEO.box, dk(c1, 0.85), 0, 0.69, 0.2, 0.11, 0.08, 0.02);
-      for (const s of [-1, 1]) { tb.add(GEO.box, c1, s * 0.105, 0.84, 0.13, 0.05, 0.17, 0.03, -0.45); tb.add(GEO.box, c1, s * 0.105, 0.8, -0.14, 0.05, 0.3, 0.03, 0.35); tb.add(GEO.lo, '#ffd84d', s * 0.095, 0.78, 0.2, 0.022, 0.022, 0.012) } }
-    else if (of === 1) { tb.add(GEO.sph, c1, 0, 0.72, 0, 0.205, 0.2, 0.175); tb.add(lathe([[0, 0.76], [0.19, 0.76], [0.25, 0.64], [0.34, 0.46], [0.4, 0.37], [0.385, 0.345], [0, 0.345]]), c1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0.18);
-      tb.add(GEO.tor, c2, 0, 0.37, 0, 0.39, 0.39, 0.3, Math.PI / 2); tb.add(GEO.tor, c2, 0, 0.66, 0, 0.215, 0.215, 0.22, Math.PI / 2); for (const s of [-1, 1]) tb.add(GEO.sph, c2, s * 0.075, 0.87, 0.12, 0.085, 0.032, 0.07, 0.5, 0, s * 0.3); tb.add(GEO.lo, c2, 0, 0.8, 0.185, 0.02); tb.add(GEO.lo, c2, 0, 0.73, 0.2, 0.02) }
-    else if (of === 2) { tb.add(GEO.sph, c1, 0, 0.67, 0, 0.26, 0.26, 0.22); tb.add(GEO.tor, dk(c1, 0.85), 0, 0.5, 0, 0.215, 0.215, 0.3, Math.PI / 2); tb.add(GEO.sph, dk(c1, 0.88), 0, 0.6, 0.185, 0.12, 0.06, 0.04); tb.add(GEO.sph, c1, 0, 0.93, -0.17, 0.2, 0.14, 0.13);
-      for (const s of [-1, 1]) { tb.add(GEO.cyl6, white, s * 0.05, 0.79, 0.205, 0.008, 0.13, 0.008); tb.add(GEO.lo, white, s * 0.05, 0.72, 0.21, 0.016) }
-      tb.add(lathe([[0, 0.52], [0.22, 0.52], [0.3, 0.42], [0.335, 0.35], [0.32, 0.335], [0, 0.335]]), c2); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; tb.add(GEO.box, dk(c2, 0.86), Math.cos(a) * 0.29, 0.41, Math.sin(a) * 0.29, 0.012, 0.15, 0.03, 0, -a, Math.cos(a) * 0 ) } }
-    else { tb.add(GEO.sph, white, 0, 0.66, 0, 0.225, 0.25, 0.185); for (const s of [-1, 1]) tb.add(GEO.sph, c1, s * 0.075, 0.665, 0, 0.19, 0.262, 0.2); tb.add(GEO.sph, c2, 0, 0.52, 0, 0.238, 0.14, 0.198); for (let i = 0; i < 3; i++) tb.add(GEO.lo, '#ffd84d', 0.065, 0.76 - i * 0.09, 0.19 + (i === 1 ? 0.012 : 0), 0.018); for (const s of [-1, 1]) tb.add(GEO.sph, white, s * 0.06, 0.88, 0.11, 0.07, 0.03, 0.06, 0.5, 0, s * 0.3) }
-    if (ac & 8) { tb.add(GEO.sph, c2, 0, 0.68, -0.24, 0.19, 0.2, 0.13); tb.add(GEO.sph, dk(c2, 0.85), 0, 0.62, -0.345, 0.12, 0.1, 0.05); tb.add(GEO.lo, '#ffd84d', 0, 0.66, -0.395, 0.02); for (const s of [-1, 1]) { tb.add(GEO.box, dk(c2, 0.8), s * 0.15, 0.74, 0.15, 0.045, 0.3, 0.03, 0, 0, s * 0.08); tb.add(GEO.box, dk(c2, 0.8), s * 0.15, 0.88, 0, 0.045, 0.03, 0.32) } tb.add(GEO.tor, dk(c2, 0.8), 0, 0.9, -0.24, 0.05, 0.05, 0.3) }
+    // torso and outfit: tailored lathe panels with crisp seams
+    const tb = new B(), lat = (runs, c, sz, shade, seg, p0, pl) => tb.add(lathe(runs, seg, p0, pl), c, 0, 0, 0, 1, 1, sz || SZ, 0, 0, 0, shade || 0), trim = (r, y, c, sz) => tb.add(trimT, c, 0, y, 0, r, r * (sz || SZ), r, HPI);
+    const disc = (c, x, y, z, r) => tb.add(GEO.cyl, c, x, y, z, r, 0.012, r, HPI), tee = (c, r) => { lat([[[0.07, 0.932], [0.2 * r, 0.878], [0.238 * r, 0.79]], [[0.238 * r, 0.79], [0.232 * r, 0.58]]], c); tb.add(band(0.09, 0.95, 0.915, 0.014), dk(c, 0.86)) };
+    const trousers = (c, r) => { lat([[[0.243 * r, 0.6], [0.25 * r, 0.47]], [[0.25 * r, 0.47], [0.13, 0.4], [0, 0.4]]], c); tb.add(band(0.25 * r, 0.615, 0.575, 0.014), dk(c, 0.82), 0, 0, 0, 1, 1, SZ) };
+    tb.add(GEO.cyl, sk, 0, 0.92, 0, 0.074, 0.1, 0.074);
+    if (of === 0) { tee(c2, 1); trousers(c1, 1.02); tb.add(ext(rr(0.23, 0.2, 0.03), 0.02, 0.008), c1, 0, 0.705, 0.2); tb.add(ext(rr(0.11, 0.085, 0.015), 0.012, 0.005), dk(c1, 0.84), 0, 0.71, 0.217); tb.add(ext(rr(0.21, 0.16, 0.03), 0.02, 0.008), c1, 0, 0.68, -0.2);
+      for (const s of [-1, 1]) { tb.add(GEO.box, c1, s * 0.105, 0.855, 0.135, 0.048, 0.16, 0.022, -0.5); tb.add(GEO.box, c1, s * 0.105, 0.82, -0.135, 0.048, 0.26, 0.022, 0.42); disc(GOLD, s * 0.09, 0.78, 0.222, 0.02) } }
+    else if (of === 1) { lat([[[0.07, 0.932], [0.19, 0.878], [0.218, 0.79]], [[0.218, 0.79], [0.2, 0.69]]], c1); tb.add(band(0.207, 0.705, 0.665, 0.014), c2, 0, 0, 0, 1, 1, SZ);
+      lat([[[0.2, 0.675], [0.285, 0.54], [0.42, 0.375]], [[0.42, 0.375], [0.39, 0.36], [0, 0.4]]], c1, 0.9, 0.16, 32); trim(0.418, 0.378, c2, 0.9);
+      for (const s of [-1, 1]) tb.add(ext([[0, 0.005], [0.075, 0.02], [0.118, -0.02], [0.105, -0.075], [0.04, -0.07], [0, -0.03]].map(p => [p[0] * s, p[1]]), 0.012, 0.006), c2, 0, 0.9, 0.118, 1, 1, 1, -1.08); disc(c2, 0, 0.82, 0.168, 0.016); disc(c2, 0, 0.755, 0.176, 0.016) }
+    else if (of === 2) { lat([[[0.075, 0.937], [0.21, 0.888], [0.258, 0.8]], [[0.258, 0.8], [0.262, 0.56]]], c1); tb.add(band(0.267, 0.565, 0.5, 0.03), dk(c1, 0.84), 0, 0, 0, 1, 1, SZ); tb.add(band(0.125, 0.975, 0.905, 0.03), c1, 0, 0, -0.01, 1, 1, 0.95);
+      tb.add(ext([[-0.125, -0.055], [0.125, -0.055], [0.08, 0.055], [-0.08, 0.055]], 0.02, 0.008), dk(c1, 0.87), 0, 0.63, 0.217); tb.add(ext(rr(0.24, 0.17, 0.06), 0.05, 0.03, 0.03, 3), c1, 0, 0.87, -0.2, 1, 1, 1, 0.3);
+      for (const s of [-1, 1]) { tb.add(GEO.cyl6, white, s * 0.05, 0.8, 0.208, 0.007, 0.12, 0.007); tb.add(GEO.cyl6, dk(c1, 0.7), s * 0.05, 0.735, 0.21, 0.011, 0.026, 0.011) }
+      tb.add(crisp(lathe([[[0.2, 0.53], [0.345, 0.35]], [[0.345, 0.35], [0.31, 0.34], [0, 0.4]]], 16)), c2, 0, 0, 0, 1, 1, 0.9, 0, 0, 0, 0.14); trim(0.34, 0.354, dk(c2, 0.82), 0.9) }
+    else { tee(white, 0.96); trousers(c2, 0.97); const p0 = 0.34, pl = TAU - 0.68; lat([[[0.085, 0.937], [0.205, 0.888], [0.25, 0.8]], [[0.25, 0.8], [0.253, 0.555]]], c1, SZ, 0, 26, p0, pl); tb.add(lathe([[[0.24, 0.56], [0.258, 0.555]], [[0.258, 0.555], [0.258, 0.51]], [[0.258, 0.51], [0.24, 0.505]]], 26, p0, pl), dk(c1, 0.84), 0, 0, 0, 1, 1, SZ);
+      for (const s of [-1, 1]) tb.add(ext(rr(0.04, 0.31, 0.01), 0.016, 0.005), dk(c1, 0.84), s * 0.086, 0.66, 0.197, 1, 1, 1, 0, s * 0.34); for (let i = 0; i < 3; i++) disc(GOLD, 0.086, 0.76 - i * 0.09, 0.21, 0.015) }
+    if (ac & 8) { const bc = of === 0 ? c2 : c1 === c2 ? dk(c2, 0.8) : c2; tb.add(ext(rr(0.3, 0.34, 0.07), 0.1, 0.03, 0.03, 3), bc, 0, 0.68, -0.29); tb.add(ext(rr(0.31, 0.14, 0.05), 0.03, 0.012), dk(bc, 0.82), 0, 0.79, -0.36); tb.add(ext(rr(0.19, 0.12, 0.03), 0.03, 0.012), dk(bc, 0.82), 0, 0.6, -0.365); disc(GOLD, 0, 0.74, -0.39, 0.018);
+      for (const s of [-1, 1]) { tb.add(GEO.box, dk(bc, 0.74), s * 0.155, 0.75, 0.16, 0.042, 0.3, 0.022, 0, 0, s * 0.08); tb.add(GEO.box, dk(bc, 0.74), s * 0.155, 0.895, -0.03, 0.042, 0.022, 0.4) } tb.add(trimT, dk(bc, 0.74), 0, 0.87, -0.29, 0.05, 0.05, 0.05) }
     const torso = tb.mesh(VCtoy); g.add(torso);
-    // stubby arms with mitten hands, pivot at the shoulder
-    const arm = side => { const b = new B(); b.add(GEO.cap, longSl ? c1 : sk, 0, -0.115, 0, 0.07, 0.075, 0.07);
-      if (of === 0) b.add(GEO.cyl, c2, 0, -0.045, 0, 0.083, 0.1, 0.083); if (of === 1) b.add(GEO.sph, c1, 0, -0.03, 0, 0.115, 0.1, 0.115); if (longSl) b.add(GEO.tor, dk(c1, 0.85), 0, -0.2, 0, 0.066, 0.066, 0.25, Math.PI / 2);
-      b.add(GEO.sph, sk, 0, -0.26, 0, 0.082, 0.088, 0.082); b.add(GEO.lo, sk, 0, -0.24, 0.065, 0.036);
+    // arms: lathe sleeves with cuffs, mitten hands, pivot at the shoulder
+    const arm = side => { const b = new B(), sc1 = of === 0 ? c2 : c1;
+      if (longSl) { b.add(lathe([[[0, 0.035], [0.055, 0.03], [0.088, -0.01]], [[0.088, -0.01], [0.084, -0.19]]]), c1); b.add(band(0.091, -0.183, -0.218, 0.014), dk(c1, 0.84)) }
+      else { if (of === 1) { b.add(lathe([[[0, 0.04], [0.07, 0.036], [0.116, -0.015]], [[0.116, -0.015], [0.116, -0.055], [0.086, -0.092]]]), c1); b.add(band(0.089, -0.082, -0.112, 0.014), c2) } else { b.add(lathe([[[0, 0.035], [0.055, 0.03], [0.09, -0.01]], [[0.09, -0.01], [0.097, -0.1]]]), sc1); b.add(band(0.1, -0.082, -0.112, 0.014), dk(sc1, 0.84)) } b.add(lathe([[[0.066, -0.1], [0.06, -0.22]]]), sk) }
+      b.add(hiS, sk, 0, -0.265, 0, 0.074, 0.08, 0.068); b.add(GEO.sph, sk, 0, -0.25, 0.058, 0.03, 0.036, 0.03);
       const m = b.mesh(VCtoy); m.position.set(side * 0.275, 0.86, 0); m.rotation.z = side * 0.24; g.add(m); return m };
     const armL = arm(-1), armR = arm(1);
     // head, face, hair, accessories
-    const hb = new B(), eb = new B(), dark = '#241a1a', brow = dk(hc, 0.55);
-    hb.add(GEO.sph, sk, 0, 0, 0, 0.4, 0.375, 0.37); hb.add(GEO.lo, dk(sk, 0.93), 0, -0.075, 0.366, 0.028, 0.024, 0.024);
-    for (const s of [-1, 1]) { hb.add(GEO.sph, sk, s * 0.385, -0.04, 0, 0.06, 0.078, 0.05); hb.add(GEO.sph, '#ff9db5', s * 0.245, -0.135, 0.272, 0.078, 0.052, 0.02, 0, s * 0.6, 0);
+    const hb = new B(), eb = new B(), dark = '#241a1a', brow = dk(hc, 0.55), HY = 0.012, HZ = -0.012;
+    hb.add(hiS, sk, 0, 0, 0, HR[0], HR[1], HR[2]); hb.add(GEO.lo, dk(sk, 0.93), 0, -0.075, 0.366, 0.028, 0.024, 0.024);
+    for (const s of [-1, 1]) { if (hs !== 1 && hs !== 3) hb.add(GEO.sph, sk, s * 0.385, -0.04, 0, 0.06, 0.078, 0.05); hb.add(GEO.sph, '#ff9db5', s * 0.243, -0.135, 0.268, 0.075, 0.05, 0.011, 0.3, s * 0.68, 0);
       const wink = ex === 2 && s === 1, big = ex === 1 ? 1.14 : 1, ey = -0.03;
       hb.add(GEO.arc, brow, s * 0.155, (ex === 1 ? 0.135 : 0.1), 0.345, 0.07, 0.032, 0.035, 0, s * 0.3, s * (ex === 1 ? 0 : -0.12));
       if (wink) hb.add(GEO.arc, dark, s * 0.155, ey - 0.02, 0.352, 0.065, 0.045, 0.04, 0, s * 0.3, 0);
@@ -279,20 +321,24 @@ export function create(canvas, G) {
         else { eb.add(GEO.sph, white, s * 0.155 + 0.024, ey + 0.036, 0.366, 0.024); eb.add(GEO.sph, white, s * 0.155 - 0.024, ey - 0.045, 0.363, 0.012) }
         hb.add(GEO.box, dark, s * 0.225, ey + 0.055, 0.325, 0.04, 0.012, 0.012, 0, s * 0.5, s * 0.6) } }
     if (ex === 1) { hb.add(GEO.tor, '#a8323a', 0, -0.165, 0.352, 0.036, 0.046, 0.05); hb.add(GEO.sph, '#5a1a22', 0, -0.165, 0.348, 0.034, 0.044, 0.012) }
-    else if (ex === 3) { hb.add(halfLo, '#8a2f3a', 0, -0.13, 0.345, 0.085, 0.085, 0.03); hb.add(GEO.sph, '#ff8fa3', 0, -0.19, 0.352, 0.045, 0.025, 0.018) }
+    else if (ex === 3) { hb.add(new THREE.SphereGeometry(1, 14, 8, 0, TAU, HPI, HPI), '#8a2f3a', 0, -0.13, 0.345, 0.085, 0.085, 0.03); hb.add(GEO.sph, '#ff8fa3', 0, -0.19, 0.352, 0.045, 0.025, 0.018) }
     else hb.add(GEO.arc, '#a8323a', 0, -0.135, 0.352, ex === 2 ? 0.075 : 0.065, 0.05, 0.035, 0, 0, Math.PI);
-    hb.add(capGeo(0.56), hc, 0, 0.012, -0.018, 0.428, 0.412, 0.402, -0.4, 0, 0, 0.22);
-    const bangs = () => { hb.add(GEO.sph, hc, -0.18, 0.2, 0.26, 0.19, 0.125, 0.115, 0, 0, 0.55); hb.add(GEO.sph, hc, 0.03, 0.235, 0.29, 0.17, 0.11, 0.1, 0, 0, 0.05); hb.add(GEO.sph, hc, 0.21, 0.19, 0.25, 0.165, 0.125, 0.115, 0, 0, -0.55) };
-    if (hs === 0) { bangs(); for (const s of [-1, 1]) { hb.add(GEO.sph, PINK, s * 0.41, 0.03, -0.05, 0.06); for (const [x, y, r] of [[0.5, -0.1, 0.15], [0.545, -0.3, 0.135], [0.525, -0.48, 0.105], [0.5, -0.61, 0.065]]) hb.add(GEO.sph, hc, s * x, y, -0.05, r, r * 1.1, r, 0, 0, 0, 0.2) } }
-    else if (hs === 1) { hb.add(bobGeo, hc, 0, 0.0, -0.02, 0.455, 0.43, 0.43, 0, 0, 0, 0.25); hb.add(GEO.sph, hc, 0, 0.215, 0.275, 0.33, 0.1, 0.12); for (const s of [-1, 1]) hb.add(GEO.sph, hc, s * 0.37, -0.13, 0.1, 0.09, 0.2, 0.15) }
-    else if (hs === 2) { bangs(); hb.add(GEO.tor, PINK, 0, 0.4, -0.13, 0.085, 0.085, 0.5, Math.PI / 2 - 0.5); for (const [y, z, r] of [[0.5, -0.24, 0.13], [0.46, -0.42, 0.145], [0.3, -0.53, 0.135], [0.1, -0.56, 0.115], [-0.08, -0.55, 0.085], [-0.2, -0.53, 0.05]]) hb.add(GEO.sph, hc, 0, y, z, r, r, r, 0, 0, 0, 0.2) }
-    else if (hs === 3) { bangs(); hb.add(GEO.sph, hc, 0, -0.27, -0.2, 0.41, 0.52, 0.19, 0, 0, 0, 0.25); for (const s of [-1, 1]) for (const [x, y, z, r] of [[0.385, -0.1, 0.02, 0.135], [0.43, -0.3, 0.04, 0.125], [0.375, -0.5, 0.03, 0.115], [0.42, -0.68, 0.02, 0.095], [0.36, -0.8, 0.0, 0.06]]) hb.add(GEO.sph, hc, s * x, y, z, r, r * 1.15, r, 0, 0, 0, 0.2) }
-    else if (hs === 4) { bangs(); for (const s of [-1, 1]) { hb.add(GEO.sph, hc, s * 0.275, 0.4, -0.03, 0.175, 0.17, 0.17, 0, 0, 0, 0.2); hb.add(GEO.tor, PINK, s * 0.215, 0.305, -0.03, 0.085, 0.085, 0.45, Math.PI / 2, 0, s * 0.6) } }
-    else if (hs === 5) { hb.add(GEO.sph, hc, -0.1, 0.245, 0.255, 0.21, 0.1, 0.125, 0, 0, 0.28); hb.add(GEO.sph, hc, 0.16, 0.24, 0.25, 0.18, 0.095, 0.12, 0, 0, -0.32); for (const s of [-1, 1]) hb.add(GEO.sph, hc, s * 0.385, 0.06, 0.06, 0.05, 0.11, 0.1) }
-    else { hb.add(GEO.sph, hc, 0, 0.25, 0.24, 0.3, 0.09, 0.12); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; hb.add(GEO.cone, hc, Math.cos(a) * 0.2, 0.4, Math.sin(a) * 0.17 - 0.03, 0.1, 0.28, 0.1, Math.sin(a) * 0.55, 0, -Math.cos(a) * 0.55) } hb.add(GEO.cone, hc, 0, 0.47, -0.02, 0.1, 0.3, 0.1) }
-    if (ac & 1) { hb.add(ringGeo, '#3a3a4a', 0, 0.02, 0.02, 0.432, 0.42, 0.9); for (const s of [-1, 1]) { hb.add(GEO.cone, '#3a3a4a', s * 0.21, 0.47, 0.02, 0.105, 0.2, 0.06, 0, 0, -s * 0.28); hb.add(GEO.cone, '#ff9db5', s * 0.21, 0.455, 0.045, 0.06, 0.13, 0.03, 0, 0, -s * 0.28) } }
+    const NAPE = { L: 0.36, flare: -0.35 }, hair = (geo, sh2) => hb.add(geo, hc, 0, HY, HZ, 1, 1, 1, 0, 0, 0, sh2 == null ? 0.2 : sh2), strand = (pts, r) => hb.add(horn(pts, r), hc, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0.22), fr = pts => hair(lock(pts), 0.12);
+    const fringe = () => { fr([[-0.86, 0.9], [-0.24, 1.02], [-0.2, 0.58], [-0.48, 0.4], [-0.8, 0.52]]); fr([[-0.3, 1.02], [0.3, 1.02], [0.27, 0.58], [0.04, 0.41], [-0.22, 0.56]]); fr([[0.24, 1.02], [0.86, 0.9], [0.8, 0.52], [0.54, 0.4], [0.21, 0.58]]) };
+    const tie = (x, y, z, r, rx, rz) => hb.add(trimT, PINK, x, y, z, r, r, r * 2.4, rx || 0, 0, rz || 0);
+    if (hs === 0) { hair(shell(hemFn('up', 5, 9), NAPE)); fringe(); for (const s of [-1, 1]) { hb.add(trimT, PINK, s * 0.445, -0.01, -0.04, 0.078, 0.078, 0.2, 0, HPI, 0);
+        strand([[s * 0.4, 0.03, -0.04], [s * 0.57, -0.1, -0.04], [s * 0.62, -0.38, -0.03], [s * 0.53, -0.68, 0]], 0.125); strand([[s * 0.4, 0, 0.0], [s * 0.53, -0.13, 0.07], [s * 0.55, -0.36, 0.09], [s * 0.47, -0.56, 0.07]], 0.085); strand([[s * 0.4, 0, -0.08], [s * 0.54, -0.12, -0.15], [s * 0.57, -0.33, -0.16], [s * 0.5, -0.52, -0.12]], 0.085) } }
+    else if (hs === 1) { hair(shell(hemFn('bob', 0), { L: 0.62, flare: 0.14, nv: 18, ridge: 0.012 })); for (let i = 0; i < 4; i++) { const u = -0.8 + i * 0.4; fr([[u, 1.02], [u + 0.385, 1.02], [u + 0.385, 0.46 + (i % 2 ? 0.02 : 0)], [u, 0.46 + (i % 2 ? 0 : 0.02)]]) } }
+    else if (hs === 2) { hair(shell(hemFn('up', 5, 9), NAPE)); fringe(); hb.add(trimT, PINK, 0, 0.37, -0.23, 0.1, 0.1, 0.26, -0.95);
+      strand([[0, 0.33, -0.2], [0, 0.52, -0.4], [0, 0.36, -0.63], [0, 0.02, -0.68], [0, -0.3, -0.6]], 0.145); for (const s of [-1, 1]) strand([[s * 0.03, 0.33, -0.2], [s * 0.09, 0.47, -0.38], [s * 0.13, 0.3, -0.57], [s * 0.12, 0.02, -0.6], [s * 0.08, -0.18, -0.55]], 0.09) }
+    else if (hs === 3) { hair(shell(hemFn('long', 9, 7, 1), { L: 0.6, flare: 0.07, nv: 24, wave: 0.035, ridge: 0.03, nr: 6.5 })); fringe() }
+    else if (hs === 4) { hair(shell(hemFn('up', 5, 9), NAPE)); fringe(); const bun = crisp(lathe([[[0, 0.16], [0.1, 0.14], [0.165, 0.07], [0.175, 0], [0.15, -0.08], [0, -0.1]]], 9)); for (const s of [-1, 1]) { hb.add(bun, hc, s * 0.285, 0.42, -0.03, 1, 1, 1, 0, 0, -s * 0.55, 0.2); hb.add(trimT, PINK, s * 0.235, 0.335, -0.03, 0.105, 0.105, 0.25, HPI, 0, s * 0.55) } }
+    else if (hs === 5) { hair(shell(hemFn('short', 6, 8), NAPE)); fr([[-0.8, 0.9], [-0.05, 1.02], [0.02, 0.62], [-0.35, 0.44], [-0.76, 0.55]]); fr([[-0.1, 1.02], [0.82, 0.9], [0.8, 0.52], [0.62, 0.46], [0.3, 0.6], [-0.02, 0.66]]); strand([[0.02, 0.38, -0.06], [0.08, 0.47, -0.1], [0.16, 0.48, -0.15]], 0.05) }
+    else { hair(shell(hemFn('short', 16, 10, 1), { ridge: 0.035, nr: 7, L: 0.36, flare: -0.35 })); for (let i = 0; i < 10; i++) { const a = i / 10 * TAU + 0.3, r1 = i % 2 ? 0.23 : 0.3, y0 = i % 2 ? 0.3 : 0.2; strand([[Math.sin(a) * r1, y0, Math.cos(a) * r1 - 0.02], [Math.sin(a) * r1 * 1.45, y0 + 0.14, Math.cos(a) * r1 * 1.45 - 0.02], [Math.sin(a) * r1 * 1.8, y0 + 0.25, Math.cos(a) * r1 * 1.8 - 0.02]], 0.1) } strand([[0, 0.34, -0.02], [0.02, 0.5, -0.02], [0.05, 0.62, -0.03]], 0.1);
+      fr([[-0.7, 0.95], [-0.25, 1.02], [-0.38, 0.5]]); fr([[-0.3, 1.02], [0.2, 1.02], [-0.02, 0.48]]); fr([[0.15, 1.02], [0.7, 0.95], [0.42, 0.5]]) }
+    if (ac & 1) { hb.add(bandT, '#3a3a4a', 0, 0.02, 0.03, 0.44, 0.428, 1); for (const s of [-1, 1]) { hb.add(ext([[-0.1, 0], [0.1, 0], [0.03, 0.2]], 0.03, 0.014), '#3a3a4a', s * 0.215, 0.38, 0.03, 1, 1, 1, 0, 0, -s * 0.3); hb.add(ext([[-0.055, 0], [0.055, 0], [0.018, 0.12]], 0.012, 0.008), '#ff9db5', s * 0.212, 0.4, 0.054, 1, 1, 1, 0, 0, -s * 0.3) } }
     if (ac & 2) { for (const s of [-1, 1]) { hb.add(GEO.tor, '#3a2a22', s * 0.155, -0.03, 0.385, 0.105, 0.105, 0.13, 0, s * 0.3, 0); hb.add(GEO.box, '#3a2a22', s * 0.325, -0.02, 0.21, 0.014, 0.014, 0.3, 0, s * 0.22, 0) } hb.add(GEO.box, '#3a2a22', 0, -0.015, 0.405, 0.1, 0.014, 0.014) }
-    if (ac & 4) { const bx = 0.24, by = 0.36, bz = 0.14; for (const s of [-1, 1]) hb.add(GEO.cone, PINK, bx + s * 0.085, by, bz, 0.075, 0.17, 0.04, 0, 0, s * Math.PI / 2); hb.add(GEO.sph, '#ff94b4', bx, by, bz, 0.045) }
+    if (ac & 4) { const bx = 0.23, by = 0.37, bz = 0.2; hb.add(ext(bowPts, 0.03, 0.012), PINK, bx, by, bz, 1, 1, 1, -0.35, 0.3, -0.22); hb.add(ext(rr(0.06, 0.075, 0.02), 0.05, 0.01), '#ff94b4', bx, by, bz + 0.004, 1, 1, 1, -0.35, 0.3, -0.22) }
     const head = new THREE.Group(); head.add(hb.mesh(VCtoy)); if (eb.parts.length) { const em = eb.mesh(VCeye); em.castShadow = false; head.add(em) } head.position.set(0, 1.2, 0); g.add(head);
     const rod = new THREE.Group(); { const b = new B(); b.add(GEO.cyl6, '#8b5a2b', 0, 0.75, 0, 0.014, 1.5, 0.01); const m = b.mesh(); m.rotation.x = 0.9; m.position.set(0.27, 0.5, 0.15); rod.add(m) } rod.visible = false; g.add(rod);
     g.userData = { legL, legR, armL, armR, head, torso, rod, a: 0, hy: 1.2 }; return g
