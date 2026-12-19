@@ -88,9 +88,9 @@ input[type=text]{font:inherit;font-size:16px;border:2px solid var(--wood);border
 .code{font-size:28px;font-weight:700;letter-spacing:4px}
 .help p{margin:0 0 10px}
 .note{font-size:13px;color:var(--soft);margin-top:12px}
-#emo{position:fixed;right:8px;bottom:96px;z-index:6;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+#emo{position:fixed;right:8px;bottom:252px;z-index:6;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
 #emoList{display:flex;flex-direction:column;gap:4px}
-#camCtl{position:fixed;left:8px;bottom:110px;z-index:6;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+#camCtl{position:fixed;right:8px;bottom:198px;z-index:6;display:flex;flex-direction:row;gap:6px;align-items:flex-end}
 #camCtl .pill{justify-content:center;min-width:44px;font-size:18px}
 #camCtl #findB{font-size:14px}
 #tasksMini .sum{display:none}
@@ -100,10 +100,32 @@ input[type=password]{font:inherit;font-size:16px;border:2px solid var(--wood);bo
 .err{color:#c0392b;font-weight:600;min-height:1.4em;font-size:14px;margin:4px 0}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:8px}
 .chk input{width:20px;height:20px;flex:none}
+#joy{position:fixed;left:18px;bottom:98px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,rgba(255,247,230,.18),rgba(255,247,230,.42));border:3px solid rgba(122,74,36,.55);z-index:6;touch-action:none;cursor:grab}
+#joy.on{background:radial-gradient(circle,rgba(255,247,230,.3),rgba(255,247,230,.6))}
+#joyK{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe7b8);border:3px solid var(--wood);box-shadow:0 3px 0 rgba(0,0,0,.25);pointer-events:none}
+#actB{position:fixed;right:16px;bottom:100px;width:88px;height:88px;border-radius:50%;border:3px solid var(--wood);background:#9be27f;color:#23460f;font-weight:700;font-size:14px;line-height:1.1;padding:6px;z-index:6;box-shadow:0 4px 0 rgba(0,0,0,.25);overflow:hidden}
+#actB.off{background:#efe6d6;color:#9a8b7a}#actB.hot{background:#ffe14a;animation:pop .4s ease-out infinite alternate}
+#closetB{position:relative}#clDot{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:var(--pink);border:2px solid #fff}
+#trReq{position:fixed;left:50%;transform:translateX(-50%);top:110px;z-index:31;background:var(--card);border:3px solid var(--pink);border-radius:16px;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.2);font-weight:600;max-width:94vw}
+.cpvw{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;margin:6px 0 10px}
+#cpv{width:150px;height:191px;border-radius:16px;border:3px solid var(--wood);background:linear-gradient(#ffe6f0,#e6ecff)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:7px}
+.it{position:relative;border:2px solid var(--line);border-radius:14px;background:light-dark(#fffdf6,#332519);padding:8px 6px 6px;text-align:left;min-height:74px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;line-height:1.2}
+.it b{font-size:14px}.it.on{box-shadow:0 0 0 3px var(--pink)}.it .rt{font-size:11px;font-weight:700}.it .pr{margin-top:auto;display:flex;gap:4px;align-items:center;font-weight:600}
+.it .own{position:absolute;top:4px;right:6px;font-size:11px;font-weight:700;background:#d7f5c8;color:#2b6a1f;border-radius:6px;padding:0 5px}
+.it.no{opacity:.55}.it::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:12px 12px 0 0;background:var(--rc)}
+.rtag{display:inline-block;font-size:12px;font-weight:700;color:#fff;border-radius:8px;padding:1px 8px}
+.tcol{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.tbox{border:2px solid var(--line);border-radius:14px;padding:8px;min-height:90px;background:light-dark(#fffdf6,#332519)}
+.tbox h3{margin:0 0 4px!important;font-size:15px!important}.tbox.ok{border-color:#5fbf4a;box-shadow:0 0 0 2px #9be27f}
+.ti{display:flex;justify-content:space-between;gap:4px;align-items:center;font-size:13.5px;padding:2px 0}.ti button{min-height:30px;padding:0 8px;font-size:12px}
+.gbox{text-align:center;border:3px dashed var(--line);border-radius:18px;padding:12px;margin-top:8px}
+.won{animation:pop .5s ease-out}
 @media(max-width:600px){
+ #joy{left:12px;bottom:92px;width:118px;height:118px}#joyK{width:54px;height:54px;margin:-27px 0 0 -27px}#actB{right:12px;bottom:92px;width:80px;height:80px;font-size:13px}
+ .cpvw{grid-template-columns:118px 1fr}#cpv{width:118px;height:150px}.tcol{grid-template-columns:1fr}
  .mk{grid-template-columns:1fr}#pv{max-width:230px;margin:0 auto;display:block}
- #tasksMini{top:auto;bottom:100px;left:8px;right:auto;width:auto;font-size:14px;padding:6px 12px;border-radius:999px}#tasksMini .tk,#tasksMini>b{display:none}#tasksMini .sum{display:inline;font-weight:600}
- #camCtl{left:auto;right:8px;bottom:100px;align-items:flex-end}#emo{right:auto;left:8px;bottom:150px;align-items:flex-start}
+ #tasksMini{top:auto;bottom:222px;left:8px;right:auto;width:auto;font-size:14px;padding:6px 12px;border-radius:999px}#tasksMini .tk,#tasksMini>b{display:none}#tasksMini .sum{display:inline;font-weight:600}
+ #camCtl{bottom:184px}#emo{bottom:236px}
  .pill{font-size:13px;padding:3px 9px}.slot{width:48px;height:48px}.slot img{width:36px;height:36px}
  .card h2{font-size:24px}.row img{width:36px;height:36px}
 }
@@ -131,12 +153,16 @@ input[type=password]{font:inherit;font-size:16px;border:2px solid var(--wood);bo
  <div class="pill" id="hWx">Sunny</div>
  <div class="sp"></div>
  <div class="pill" id="hSrv">Solo garden</div>
+ <button class="pill btn" id="closetB">Boutique<i id="clDot" class="hide"></i></button>
  <button class="pill btn" id="shopsB">Shops</button>
  <button class="pill btn" id="menuB">Menu</button>
 </div>
 <div id="tasksMini" class="hide" title="Open tasks"></div>
 <div id="barWrap" class="hide"><div id="selName">Watering Can</div><div id="bar"></div></div>
-<div id="emo" class="hide"><div id="emoList" class="hide"></div><button class="pill btn" id="emoB">Say hi</button></div>
+<div id="emo" class="hide"><div id="emoList" class="hide"></div><button class="pill btn" id="plB">Trade</button><button class="pill btn" id="emoB">Say hi</button></div>
+<div id="joy" class="hide" aria-label="Joystick: drag to walk"><div id="joyK"></div></div>
+<button id="actB" class="hide off" aria-label="Action"><span id="actL">Use</span></button>
+<div id="trReq" class="hide"><span id="trReqT"></span><button class="btn2 g" id="trYes">Let's trade</button><button class="btn2 w" id="trNo">No thanks</button></div>
 <div id="camCtl" class="hide"><button class="pill btn" id="zinB" aria-label="Zoom in">+</button><button class="pill btn" id="zoutB" aria-label="Zoom out">&minus;</button><button class="pill btn hide" id="findB">Find me</button></div>
 <div id="toasts"></div>
 <div id="panel" class="hide"><div class="card"><button class="x" data-close="1" aria-label="Close">×</button><div id="pbody"></div></div></div>
@@ -243,13 +269,14 @@ const SKIN=['#ffe3cc','#f6cba3','#e2aa7c','#bf7f52','#8f5a37','#603b23'];
 const HAIRC=['#2b1d14','#5a3825','#a0632c','#e7b960','#f6e3a1','#d9534f','#f59ac0','#8a7bf5','#4bb3e8','#f2f2f2'];
 const CLOTH=['#ff7aa8','#ff5e5e','#ffa94d','#ffd84d','#7fd67a','#3fb4a3','#5aa9f0','#4a62d9','#9b6cf0','#ffffff','#2f2f3d','#c98f5e'];
 const HAIRS=['Twin pigtails','Sleek bob','High ponytail','Long wavy','Space buns','Short crop','Spiky'];
-const OUTFITS=['Overalls + tee','Puff-sleeve dress','Hoodie + skirt','Cardigan + pants'];
-const SHOES=['Sneakers','Mary Janes','Boots'];
-const ACCS=['Cat-ear headband','Round glasses','Hair bow','Backpack'];
+const OUTFITS=['Overalls + tee','Puff-sleeve dress','Hoodie + skirt','Cardigan + pants','Denim jacket','Sports jersey','Tutu dress','Princess gown','Royal prince coat','Raincoat','Sweater vest + skirt','Hoodie + shorts','Astronaut suit','Sparkle party dress','Tracksuit','Strawberry dress'];
+const SHOES=['Sneakers','Mary Janes','Boots','High-tops','Glitter flats','Rain boots'];
+const ACCS=['Cat-ear headband','Round glasses','Hair bow','Backpack','Fairy wings','Cozy scarf','Gold necklace','Star sunglasses'];
+const HATS=['No hat','Baseball cap','Beanie','Flower crown','Sun hat','Gold crown','Tiara','Headphones','Party hat','Pirate hat'];
 const FACES=['Happy smile','Surprised','Winking','Starry eyes'];
 const LOOK_G={v:2,sk:1,hs:0,hc:2,of:1,c1:0,c2:9,sh:1,sc:10,ac:4,ex:0},LOOK_B={v:2,sk:2,hs:5,hc:0,of:0,c1:6,c2:7,sh:0,sc:9,ac:0,ex:0};
 function upLook(l){if(l.v===2)return l;const g=+l.g||0,ts=+l.ts||0,bs=+l.bs||0;return{v:2,sk:l.sk,hs:[5,6,5,3,3,0,2,1][+l.hs||0],hc:l.hc,of:ts===3?0:ts===2?1:ts===1?2:ts===4?3:(bs===2||g?2:0),c1:l.tc,c2:l.bc,sh:g?1:0,sc:10,ac:+l.ht===5?4:0,ex:0}}
-function to2d(L){return{g:L.hs<5?1:0,sk:L.sk,hs:[5,7,6,4,5,0,1][L.hs]||0,hc:L.hc,ts:[3,2,1,4][L.of]||0,tc:L.c1,bs:L.of===2?2:0,bc:L.c2,ht:(L.ac&4)?5:0}}
+function to2d(L){return{g:L.hs<5?1:0,sk:L.sk,hs:[5,7,6,4,5,0,1][L.hs]||0,hc:L.hc,ts:[3,2,1,4,4,3,2,2,4,1,3,1,4,2,1,2][L.of]||0,tc:L.c1,bs:L.of===2||L.of===10?2:0,bc:L.c2,ht:(L.ac&4)?5:0}}
 const NPC={seeds:{v:2,sk:0,hs:4,hc:3,of:0,c1:4,c2:9,sh:2,sc:11,ac:0,ex:0},sell:{v:2,sk:3,hs:5,hc:0,of:3,c1:1,c2:7,sh:0,sc:9,ac:2,ex:0},tools:{v:2,sk:1,hs:6,hc:1,of:0,c1:7,c2:3,sh:2,sc:10,ac:0,ex:0},pets:{v:2,sk:4,hs:3,hc:0,of:1,c1:8,c2:9,sh:1,sc:0,ac:1,ex:3}};
 const EMOTES=['Hi!','Nice garden!','Follow me!','Wow!','I found a bag!','Bye!'];
 
@@ -456,7 +483,7 @@ for(let i=0;i<10;i++)clouds.push({x:Math.random()*W,y:Math.random()*H,s:.6+Math.
 for(let i=0;i<160;i++)drops.push({x:Math.random(),y:Math.random(),v:.6+Math.random()*.6});
 const KEY=()=>acct?'sprout-hollow-a-'+acct.u:'sprout-hollow-v1-'+(uid||'guest');
 const LKEY=()=>'sprout-hollow-v1-'+(uid||'guest');
-function newSave(name,look){return{v:1,t:Date.now(),d0:dayAbs(),name,look,coins:50,gems:0,seeds:{},crops:{},items:{sprinkler:0,fert:0},owned:{},pets:[],petOn:[],exp:0,xp:0,book:{},bookR:0,daily:{d:0,n:0},fishN:0,plot:Array(PW*PH).fill(null),
+function newSave(name,look){return{v:1,t:Date.now(),d0:dayAbs(),name,look,coins:50,gems:0,seeds:{},crops:{},items:{sprinkler:0,fert:0},owned:{},pets:[],petOn:[],exp:0,xp:0,book:{},bookR:0,daily:{d:0,n:0},fishN:0,wd:{},box:0,fb:0,plot:Array(PW*PH).fill(null),
  tasks:[{k:'buy',n:3,have:0,rc:10,rg:0},{k:'plant',n:3,have:0,rc:12,rg:0},{k:'water',n:3,have:0,rc:12,rg:1}],bought:{},stats:{h:0},sel:'can'}}
 const dims=()=>EXPAND[S.exp]||EXPAND[0];
 const plotOrigin=s=>[PLOTS[s][0]+PAD,PLOTS[s][1]+PAD];
@@ -478,7 +505,7 @@ function snd(k){if(muted)return;try{AC=AC||new(window.AudioContext||window.webki
   coin:()=>{tone(988,.08,'square',.04);tone(1319,.26,'square',.04,.07)},buy:()=>tone(440,.1,'triangle',.09,0,660),gem:()=>{tone(1175,.1,'sine',.09);tone(1568,.1,'sine',.09,.08);tone(2093,.3,'sine',.08,.16)},
   lvl:()=>[523,659,784,1047].forEach((q,i)=>tone(q,.24,'triangle',.1,i*.1)),dig:()=>tone(150,.15,'sawtooth',.05,0,60),splash:()=>tone(420,.26,'sine',.08,0,120),bite:()=>{tone(1400,.07,'square',.05);tone(1400,.07,'square',.05,.13)},miss:()=>tone(300,.2,'sine',.06,0,160)}[k];if(f)f()}catch(e){}}
 const lvlOf=xp=>{let l=1,need=30;xp=Math.max(0,xp|0);while(xp>=need&&l<99){xp-=need;l++;need=Math.round(need*1.22+12)}return[l,xp,need]};
-function addXp(n){const a=lvlOf(S.xp)[0];S.xp=(S.xp|0)+n;const b=lvlOf(S.xp)[0];if(b>a){const c=b*15,g=b%5===0?3:1;S.coins+=c;S.gems+=g;snd('lvl');toast(`Level ${b}! +${c} coins +${g} gem${g>1?'s':''}`);floatT(me.x,me.y-70,'Level '+b+'!','#ff9ac6')}}
+function addXp(n){const a=lvlOf(S.xp)[0];S.xp=(S.xp|0)+n;const b=lvlOf(S.xp)[0];if(b>a){const c=b*15,g=b%5===0?3:1;S.coins+=c;S.gems+=g;S.box=(S.box|0)+1;snd('lvl');toast(`Level ${b}! +${c} coins +${g} gem${g>1?'s':''} +1 gift box`);floatT(me.x,me.y-70,'Level '+b+'!','#ff9ac6')}}
 
 /* ---------- feedback ---------- */
 function toast(msg){const d=document.createElement('div');d.className='toast';d.textContent=msg;$('#toasts').appendChild(d);while($('#toasts').children.length>3)$('#toasts').firstChild.remove();setTimeout(()=>d.remove(),2600)}
@@ -531,7 +558,7 @@ function reel(){if(!fish)return;if(fish.st!=='bite'){fish=null;return toast('You
 /* ---------- panels ---------- */
 function openPanel(id){curPanel=id;$('#panel').classList.remove('hide');renderPanel();$('#panel .x').focus();if(id==='seeds')refreshRare().then(()=>{if(curPanel==='seeds')renderPanel()})}
 function closePanel(){curPanel=null;$('#panel').classList.add('hide')}
-function renderPanel(){const f={go:pGo,seeds:pSeeds,sell:pSell,tools:pTools,pets:pPets,tasks:pTasks,menu:pMenu,help:pHelp,book:pBook}[curPanel];if(f){const sc=$('.card').scrollTop;$('#pbody').innerHTML=f();$('.card').scrollTop=sc}}
+function renderPanel(){const f={go:pGo,seeds:pSeeds,sell:pSell,tools:pTools,pets:pPets,tasks:pTasks,menu:pMenu,help:pHelp,book:pBook,closet:pCloset,players:pPlayers,trade:pTrade}[curPanel];if(f){const sc=$('.card').scrollTop;$('#pbody').innerHTML=f();$('.card').scrollTop=sc}}
 function boughtOf(kind){const id=kind==='r'?restockId():freshId();if(!S.bought||typeof S.bought!=='object'||!S.bought.e||!S.bought.r)S.bought={e:{id:-1,c:{}},r:{id:-1,c:{}}};const b=S.bought[kind];if(b.id!==id){b.id=id;b.c={}}return b.c}
 function myRareKey(){return acct?'a_'+acct.u:uid?'c_'+String(uid).replace(/[^A-Za-z0-9_]/g,'_').slice(0,40):null}
 function othersBought(id){const mk=myRareKey(),rid=restockId();let n=0;for(const k of new Set([...Object.keys(rareDb),...Object.keys(rarePres)])){if(k===mk)continue;const a=rareDb[k],b=rarePres[k];const va=a&&a.r===rid?(+a.c[id]||0):0,vb=b&&b.r===rid?(+b.c[id]||0):0;n+=Math.max(va,vb)}return n}
@@ -560,9 +587,12 @@ function pBook(){const B=S.book||{},n=Object.keys(B).filter(k=>CR[k]).length;
 function pMenu(){const[lv,xp,need]=lvlOf(S.xp);return `<h2>Menu</h2><p class="sub">Playing as <b>${esc(S.name)}</b>${acct?` (account <b>${esc(acct.u)}</b>)`:''}. ${acct?'Your garden saves to your game account, so you can log in from any device.':cloud?'You are a guest. Your garden saves in this browser only.':'You are a guest. Your garden saves in this browser only.'}</p>
  <div class="row"><div class="info"><b>Level ${lv}</b><span>${xp} of ${need} XP to the next level. Harvesting, tasks and fishing give XP.</span><div class="xpbar"><i style="width:${Math.round(xp/need*100)}%"></i></div></div></div>
  ${srvCode?`<div class="row"><div class="info"><b>Server code</b><span>Friends type this code on the server screen.</span></div><span class="code">${esc(srvCode)}</span></div>`:''}
- <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn2 g" data-m="book">Crop Book</button><button class="btn2" data-m="look">Change my look</button><button class="btn2" data-m="srv">${srvCode?'Leave server':'Switch server'}</button><button class="btn2 w" data-m="help">How to play</button><button class="btn2 w" data-m="snd">Sound: ${muted?'off':'on'}</button>${window.Sprout3D?`<button class="btn2 w" data-m="gfx">View: ${use3d?'3D':'Classic 2D'}</button>`:''}<button class="btn2 w" data-m="logout">${acct?'Log out':'Leave guest game'}</button></div>`}
+ <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="btn2 g" data-m="book">Crop Book</button><button class="btn2 p" data-ctab="shop" data-m="closet">Boutique</button><button class="btn2" data-m="look">Change my look</button><button class="btn2" data-m="srv">${srvCode?'Leave server':'Switch server'}</button><button class="btn2 w" data-m="help">How to play</button><button class="btn2 w" data-m="snd">Sound: ${muted?'off':'on'}</button>${window.Sprout3D?`<button class="btn2 w" data-m="gfx">View: ${use3d?'3D':'Classic 2D'}</button>`:''}<button class="btn2 w" data-m="logout">${acct?'Log out':'Leave guest game'}</button></div>`}
 function pHelp(){return `<h2>How to play</h2><div style="font-size:15px" class="help">
- <p><b>Move:</b> tap or click where you want to go. On a keyboard, WASD or the arrow keys also work. The <b>Shops</b> button walks you to any shop.</p>
+ <p><b>Walk and run:</b> drag the joystick at the bottom left. Push it a little to walk, all the way to run. On a keyboard use WASD or the arrow keys. The <b>Shops</b> button walks you to any shop.</p>
+ <p><b>Action button:</b> the round button on the right does whatever is in front of you: plant, water, pick, open a shop, fish or trade with a friend. Space or E does the same on a keyboard. You can also tap a tile or shop that is right next to you.</p>
+ <p><b>Boutique:</b> new outfits, hats, shoes and extras for girls and boys. Some are free. Rare, Epic and Legendary items change every day and are worth more. Open a free gift box every 3 hours, and get more gift boxes from levels and daily gifts.</p>
+ <p><b>Trading:</b> in a server with friends, walk up to someone and press Trade (or use the Trade button). Both players add items, press Ready, then Confirm. Leave their side empty to send a gift.</p>
  <p><b>Look around:</b> ${use3d?'drag to turn the camera around your gardener. Pinch, scroll or use + and &minus; to zoom.':'drag the map to look anywhere. Pinch, scroll or use + and &minus; to zoom. <b>Find me</b> brings the view back to you.'}</p>
  <p><b>Garden:</b> pick something in the bar at the bottom, then tap a tile in your fenced plot. Seeds plant, the watering can waters (watered plants grow twice as fast), the shovel digs things up. Tap a ripe plant to pick it. Tap a growing plant to see how long it has left. Your garden keeps growing while you're away.</p>
  <p><b>Money:</b> you start with 50 coins. Sell your harvest at the Sell Stand. Tasks pay coins too.</p>
@@ -570,7 +600,7 @@ function pHelp(){return `<h2>How to play</h2><div style="font-size:15px" class="
  <p><b>Levels and Crop Book:</b> harvesting, tasks and fishing give XP. Each new level pays coins and gems. The Crop Book in the Menu tracks every kind of crop you have grown. Come back every day for a daily gift.</p>
  <p><b>Gems:</b> look behind bushes and trees for purple mystery bags and sparkling gifts. They hold coins and gems. Pets cost gems.</p>
  <p><b>Days:</b> the sun rises and sets every 5 minutes, and everyday seeds restock each time. The season changes every real day, and each crop grows faster in the season it loves. Rain waters every plant for free. Rare seeds arrive every 2 real days, shared by everyone.</p>
- <p><b>Keys:</b> 1 to 9 pick from the bar, E opens a shop you are standing at, Space uses the item on the tile you stand on, + and &minus; zoom.</p></div>`}
+ <p><b>Keys:</b> WASD or arrows walk, 1 to 9 pick from the bar, Space or E is the action button, + and &minus; zoom.</p></div>`}
 $('#panel').addEventListener('click',e=>{const b=e.target.closest('button');if(e.target.id==='panel'||(b&&b.dataset.close))return closePanel();if(!b||!S)return;const d=b.dataset;
  if(d.buy){const c=CR[d.buy],n=+d.n;const go=()=>{const st=shopNow(),left=leftOf(c,st),pr=priceOf(c,st);if(left<n)return toast(c.rare?'Someone just got the last one!':'Not enough left in stock');if(S.coins<pr*n)return toast('Not enough coins yet');S.coins-=pr*n;const bb=boughtOf(c.rare?'r':'e');bb[c.id]=(bb[c.id]||0)+n;S.seeds[c.id]=(S.seeds[c.id]||0)+n;S.sel='seed:'+c.id;toast(`Bought ${n} ${c.n} seed${n>1?'s':''}`);snd('buy');ev('buy',n);if(c.rare)shareRare();changed()};
   if(c.rare){b.disabled=true;refreshRare().finally(()=>{go();renderPanel()});return}go()}
@@ -580,10 +610,24 @@ $('#panel').addEventListener('click',e=>{const b=e.target.closest('button');if(e
  else if(d.expand){const c=EXPCOST[S.exp+1];if(!c||S.coins<c)return;S.coins-=c;S.exp++;snd('lvl');toast('Your garden got bigger!');changed()}
  else if(d.adopt){const p=PT[d.adopt];if(S.gems<p.g)return;S.gems-=p.g;S.pets.push(p.id);if(S.petOn.length<3)S.petOn.push(p.id);snd('gem');toast(`${p.n} joined your garden!`);changed()}
  else if(d.pet){const id=d.pet;if(S.petOn.includes(id))S.petOn=S.petOn.filter(x=>x!==id);else{if(S.petOn.length>=3)return toast('Only 3 pets can follow you. Let one rest first.');S.petOn.push(id)}changed()}
+ else if(d.ctab){closetTab=d.ctab;if(d.m)curPanel='closet'}
+ else if(d.cf){closetF=d.cf}
+ else if(d.ci){closetSel=closetSel===d.ci?null:d.ci;boxWon=null}
+ else if(d.cbuy){buyCl(d.cbuy)}
+ else if(d.cwear){wear(d.cwear)}
+ else if(d.fbox){if(freeBoxLeft())return;S.fb=Date.now();S.box=(S.box|0)+1;snd('gem');changed()}
+ else if(d.obox){openBox();return}
+ else if(d.ptr){startTrade(d.ptr);return}
+ else if(d.ta){trAdd(d.ta,+d.n||1)}
+ else if(d.trm!=null){trRemove(+d.trm)}
+ else if(d.tt){tradeTab=d.tt}
+ else if(d.tready){trReady(+d.tready)}
+ else if(d.tcancel){endTrade();toast('Trade cancelled');return}
  else if(d.m==='look'){closePanel();showMake('game');return}
  else if(d.m==='srv'){closePanel();leaveServer();showSrv();return}
  else if(d.m==='help'){curPanel='help'}
  else if(d.m==='book'){curPanel='book'}
+ else if(d.m==='closet'){curPanel='closet'}
  else if(d.m==='snd'){muted=!muted;try{localStorage.setItem('sprout-mute',muted?'1':'0')}catch(e){}snd('buy')}
  else if(d.m==='gfx'){try{localStorage.setItem('sprout-gfx',use3d?'2d':'3d')}catch(e){}closePanel();toast('Switching view…');persist().finally(()=>location.reload());return}
  else if(d.m==='logout'){closePanel();logout();return}
@@ -600,10 +644,10 @@ function renderBar(){if(!S)return;const a=barItems();if(!a.some(i=>i.k===S.sel))
 $('#bar').addEventListener('click',e=>{const b=e.target.closest('[data-sel]');if(!b)return;S.sel=b.dataset.sel;renderBar()});
 function updHud(){if(!S)return;$('#hCoins').textContent=S.coins;$('#hGems').textContent=S.gems;$('#hLv').textContent='Lv '+lvlOf(S.xp)[0];const h=(6+tod()*24)%24,hh=Math.floor(h),mm=Math.floor((h-hh)*60/10)*10;
  $('#hClock').textContent=`${SEASONS[seasonI()].n} · ${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`;$('#hWx').textContent=WXN[weather()];
- $('#hSrv').textContent=srvCode?`Server ${srvCode} · ${others.size+1} here`:'Solo garden';const sg=freshId()+':'+restockId();if(curPanel==='seeds'){if(sg!==shopSig)renderPanel();if($('#rsT'))$('#rsT').textContent=fmtLong(restockLeft());if($('#esT'))$('#esT').textContent=fmtClock(freshLeft())}shopSig=sg;
+ $('#clDot').classList.toggle('hide',!(S.box>0||!freeBoxLeft()));if(curPanel==='closet'&&$('#fbT'))$('#fbT').textContent=fmtLong(freeBoxLeft()/1000);$('#hSrv').textContent=srvCode?`Server ${srvCode} · ${others.size+1} here`:'Solo garden';const sg=freshId()+':'+restockId();if(curPanel==='seeds'){if(sg!==shopSig)renderPanel();if($('#rsT'))$('#rsT').textContent=fmtLong(restockLeft());if($('#esT'))$('#esT').textContent=fmtClock(freshLeft())}shopSig=sg;
  const hb=$('#hud').getBoundingClientRect();$('#toasts').style.top=Math.max(8,hb.bottom+8)+'px';
  const sx=(me.x-camX)*Z,sy=(me.y-20-camY)*Z;$('#findB').classList.toggle('hide',use3d||(sx>30&&sx<VW-30&&sy>hb.bottom+10&&sy<VH-110))}
-$('#menuB').onclick=()=>openPanel('menu');$('#shopsB').onclick=()=>openPanel('go');
+$('#menuB').onclick=()=>openPanel('menu');$('#closetB').onclick=()=>{closetTab=(S.box>0||!freeBoxLeft())?'gifts':closetTab;openPanel('closet')};$('#plB').onclick=()=>openPanel(trade?'trade':'players');$('#shopsB').onclick=()=>openPanel('go');
 $('#zinB').onclick=()=>setZoom(Z*1.25);$('#zoutB').onclick=()=>setZoom(Z/1.25);$('#findB').onclick=()=>{panX=panY=0;$('#findB').classList.add('hide')};$('#tasksMini').onclick=()=>openPanel('tasks');
 
 /* ---------- input ---------- */
@@ -623,17 +667,22 @@ function ptrEnd(e){if(!ptrs.has(e.pointerId))return;ptrs.delete(e.pointerId);if(
 cv.addEventListener('pointerup',ptrEnd);cv.addEventListener('pointercancel',ptrEnd);
 cv.addEventListener('wheel',e=>{if(!playing)return;e.preventDefault();setZoom(Z*Math.exp(-e.deltaY*.0015))},{passive:false});
 function tapAt(e){const[wx,wy]=toWorld(e);if(wx<-9000)return;
- if(inPond(wx,wy,0)){if(fish)return reel();return goFish(wx,wy)}if(fish){fish=null}
- const hs=use3d&&R3.pickStall?R3.pickStall(e.clientX,e.clientY):null;if(hs){const s=STALLS.find(q=>q.id===hs);if(s){me.tx=s.x;me.ty=s.y+28;me.act={k:'stall',id:s.id,r:22};return}}
- const i=tileAt(wx,wy);if(i>=0){if(e.pointerType!=='mouse'){hoverMouse=false;hover=i;tapUntil=performance.now()+3500}const[x,y]=tileCenter(i);me.tx=x;me.ty=y+6;me.act={k:'tile',i,r:42};return}
- for(const s of STALLS)if(Math.abs(wx-s.x)<85&&wy>s.y-130&&wy<s.y+20){me.tx=s.x;me.ty=s.y+28;me.act={k:'stall',id:s.id,r:22};return}
- me.tx=clamp(wx,12,W-12);me.ty=clamp(wy,40,H-8);me.act=null}
+ if(inPond(wx,wy,0)){if(fish)return reel();if(inPond(me.x,me.y,80)){let bx=wx,by=wy;if(!inPond(bx,by,-12)){bx=POND.x+(me.x-POND.x)*.4;by=POND.y+(me.y-POND.y)*.4}return castLine(bx,by)}return hint('Walk to the pond with the joystick, then tap the water')}
+ if(fish)fish=null;
+ const hs=use3d&&R3.pickStall?R3.pickStall(e.clientX,e.clientY):null;let st=hs?STALLS.find(q=>q.id===hs):null;
+ if(!st)st=STALLS.find(q=>Math.abs(wx-q.x)<85&&wy>q.y-130&&wy<q.y+20);
+ if(st){if(Math.hypot(me.x-st.x,me.y-(st.y+26))<150)return openPanel(st.id);return hint('Walk to the '+st.n+' with the joystick')}
+ const i=tileAt(wx,wy);if(i>=0){if(e.pointerType!=='mouse'){hoverMouse=false;hover=i;tapUntil=performance.now()+1500}const[x,y]=tileCenter(i);
+  if(Math.hypot(me.x-x,me.y-8-y)<82){me.a=Math.atan2(x-me.x,y-me.y);me.d=Math.abs(x-me.x)>Math.abs(y-me.y)?(x<me.x?2:3):(y<me.y?1:0);return doTile(i)}return hint('Walk closer to that tile with the joystick')}
+ for(const[pk,o]of others)if(Math.hypot(wx-o.rx,wy-o.ry)<30)return openPanel('players');
+ hint('Use the joystick to walk. Push it all the way to run.')}
+let hintT=0;function hint(m){const n=performance.now();if(n-hintT<2500)return;hintT=n;toast(m)}
 addEventListener('keydown',e=>{if(!playing||e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();keys[k]=true;
  if(k==='escape')return closePanel();if(curPanel)return;
  if(k==='+'||k==='=')setZoom(Z*1.25);if(k==='-'||k==='_')setZoom(Z/1.25);
  if(/^[1-9]$/.test(k)){const a=barItems()[+k-1];if(a){S.sel=a.k;renderBar()}}
- if(k==='e'){const s=nearStall();if(s)openPanel(s.id)}
- if(k===' '){e.preventDefault();if(fish)return reel();const i=tileAt(me.x,me.y-8);if(i>=0)doTile(i);else if(inPond(me.x,me.y,60))goFish()}
+ if(['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'].includes(k))hoverMouse=false;
+ if(k==='e'||k===' '){e.preventDefault();doAct()}
  if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault()});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
@@ -642,15 +691,151 @@ addEventListener('blur',()=>{for(const k in keys)keys[k]=false});
 $('#emoB').onclick=()=>{const l=$('#emoList');l.classList.toggle('hide');if(!l.innerHTML)l.innerHTML=EMOTES.map((t,i)=>`<button class="pill btn" data-e="${i}">${esc(t)}</button>`).join('')};
 $('#emoList').addEventListener('click',e=>{const b=e.target.closest('[data-e]');if(!b)return;me.say=+b.dataset.e;me.sayAt=performance.now();$('#emoList').classList.add('hide');pushPres(true)});
 
+
+/* ---------- wardrobe, boutique, gift boxes ---------- */
+const RAR=[['Free','#3f9e3a'],['Common','#7b8594'],['Rare','#2f7fe0'],['Epic','#9b3fe6'],['Legendary','#e08a00']],RVAL=[10,100,500,2000,8000];
+// id letter: o outfit, s shoes, h hat, a extra (bit). g = for girls, b = for boys, u = everyone
+const CL=[['o4',1,'b'],['o5',0,'b'],['o6',2,'g'],['o7',4,'g'],['o8',4,'b'],['o9',1,'u'],['o10',1,'g'],['o11',0,'b'],['o12',3,'u'],['o13',3,'g'],['o14',2,'b'],['o15',2,'g'],
+ ['s3',2,'u'],['s4',1,'g'],['s5',0,'u'],['h1',0,'u'],['h2',1,'u'],['h3',2,'g'],['h4',1,'g'],['h5',4,'u'],['h6',3,'g'],['h7',2,'u'],['h8',0,'u'],['h9',3,'b'],
+ ['a16',4,'g'],['a32',1,'u'],['a64',3,'u'],['a128',2,'u']].map(([id,r,g])=>({id,r,g,k:id[0],v:+id.slice(1)}));
+const CLI={};CL.forEach(c=>CLI[c.id]=c);
+const clName=c=>c.k==='o'?OUTFITS[c.v]:c.k==='s'?SHOES[c.v]:c.k==='h'?HATS[c.v]:ACCS[Math.round(Math.log2(c.v))];
+const clKind=c=>({o:'Outfit',s:'Shoes',h:'Hat',a:'Extra'})[c.k];
+const clPrice=c=>[[0,0],[150,0],[600,0],[0,15],[0,40]][c.r];
+const BASE=new Set(['o0','o1','o2','o3','s0','s1','s2','h0','a1','a2','a4','a8']),LK={o:'of',s:'sh',h:'ht'};
+function owns(id){return BASE.has(id)||!!(S&&S.wd&&S.wd[id]>0)}
+function fitLook(l){l=Object.assign({},l);if(!owns('o'+(l.of|0)))l.of=0;if(!owns('s'+(l.sh|0)))l.sh=0;if(!owns('h'+(l.ht|0)))l.ht=0;for(let b=16;b<256;b*=2)if((l.ac&b)&&!owns('a'+b))l.ac&=~b;return cleanLook(l)}
+function withItem(l,id){const c=CLI[id];l=Object.assign({},l);if(!c)return l;if(c.k==='a')l.ac|=c.v;else l[LK[c.k]]=c.v;return l}
+function wearing(id){const c=CLI[id];if(!c||!S)return false;return c.k==='a'?!!(S.look.ac&c.v):(S.look[LK[c.k]]|0)===c.v}
+function wear(id){const c=CLI[id];if(!c||!owns(id))return;const l=Object.assign({},S.look);if(c.k==='a')l.ac^=c.v;else l[LK[c.k]]=wearing(id)?0:c.v;S.look=cleanLook(l);changed();pushPres(true)}
+const dayN=()=>Math.floor(Date.now()/RDAY);
+function boutStock(){const d=dayN(),h=i=>{const x=Math.sin(d*127.1+i*311.7)*43758.5453;return x-Math.floor(x)};
+ const re=CL.filter(c=>c.r===2||c.r===3).map((c,i)=>[h(i),c]).sort((a,b)=>a[0]-b[0]).slice(0,5).map(x=>x[1]),lg=CL.filter(c=>c.r===4);
+ return new Set([...re,lg[Math.floor(h(99)*lg.length)]].map(c=>c.id))}
+const FREEBOX=3*3600e3,freeBoxLeft=()=>S?Math.max(0,(S.fb||0)+FREEBOX-Date.now()):1;
+function openBox(){if(!(S.box>0))return;S.box--;const r=R()*100,t=r<3?4:r<14?3:r<42?2:1,c=pick(CL.filter(q=>q.r===t)),dup=(S.wd[c.id]|0)>0,coins=ri(10,40);
+ S.wd[c.id]=(S.wd[c.id]|0)+1;S.coins+=coins;boxWon={id:c.id,c:coins,dup};closetSel=c.id;snd(c.r>=3?'lvl':'gem');changed();curPanel='closet';closetTab='gifts';renderPanel()}
+function buyCl(id){const c=CLI[id];if(!c)return;const[pc,pg]=clPrice(c);if(c.r>=2&&!boutStock().has(id))return toast('That one is not in the shop today. Look in gift boxes or trade for it!');
+ if(c.r===0&&owns(id))return toast('You already have it');if(S.coins<pc)return toast('Not enough coins yet');if(S.gems<pg)return toast('Not enough gems yet');
+ S.coins-=pc;S.gems-=pg;S.wd[id]=(S.wd[id]|0)+1;snd(c.r>=3?'gem':'buy');toast(`Got the ${clName(c)}!${owns(id)&&!wearing(id)?' Tap Wear it to put it on.':''}`);changed()}
+let closetTab='shop',closetF='all',closetSel=null,boxWon=null;
+const rtag=r=>`<span class="rtag" style="background:${RAR[r][1]}">${RAR[r][0]}</span>`;
+const priceTxt=c=>{const[pc,pg]=clPrice(c);return pc?coin(pc):pg?gem(pg):'<b style="color:#3f9e3a">Free!</b>'};
+function clTile(c,mode,st){const n=S.wd[c.id]|0,off=mode==='shop'&&c.r>=2&&!st.has(c.id);
+ return `<button class="it${closetSel===c.id?' on':''}${off?' no':''}" style="--rc:${RAR[c.r][1]}" data-ci="${c.id}">${n?`<span class="own">${n>1?'×'+n:'Owned'}</span>`:''}<b>${esc(clName(c))}</b><span class="rt" style="color:${RAR[c.r][1]}">${RAR[c.r][0]} ${clKind(c).toLowerCase()}</span><span class="pr">${mode==='shop'?(off?'Not today':priceTxt(c)):`Worth ${RVAL[c.r]}`}</span></button>`}
+function pCloset(){const st=boutStock(),fl=freeBoxLeft(),sel=closetSel&&CLI[closetSel];
+ const tabs=[['shop','Shop'],['mine','My closet'],['gifts',`Gift boxes${S.box>0?' ('+S.box+')':''}`]];
+ let info='<p class="sub" style="margin:0">Tap any item to try it on. Rare, Epic and Legendary items are worth more in trades.</p>';
+ if(sel){const n=S.wd[sel.id]|0,[pc,pg]=clPrice(sel),inShop=sel.r<2||st.has(sel.id);
+  info=`<div><b style="font-size:19px">${esc(clName(sel))}</b><br>${rtag(sel.r)} <span class="sub">${clKind(sel)} · ${sel.g==='g'?'for girls':sel.g==='b'?'for boys':'for everyone'} · worth ${RVAL[sel.r]}</span>
+   ${boxWon&&boxWon.id===sel.id?`<p class="won" style="margin:6px 0;font-weight:700;color:${RAR[sel.r][1]}">You got it from the gift box! +${boxWon.c} coins${boxWon.dup?'. You already had one, so this extra copy is great for trading.':''}</p>`:''}
+   <p class="sub" style="margin:6px 0">${n?`You have ${n}.`:'You don\'t have this yet.'}</p><div class="buy" style="justify-content:flex-start">
+   ${owns(sel.id)?`<button class="btn2 p" data-cwear="${sel.id}">${wearing(sel.id)?'Take it off':'Wear it'}</button>`:''}
+   ${inShop&&!(sel.r===0&&n)?`<button class="btn2 g" data-cbuy="${sel.id}" ${S.coins<pc||S.gems<pg?'disabled':''}>${pc||pg?'Buy '+priceTxt(sel):'Get it free'}</button>`:''}
+   ${!inShop?'<span class="sub" style="margin:0">Not in the shop today. Find it in gift boxes or trade for it.</span>':''}</div></div>`}
+ let body='';
+ if(closetTab==='shop'){const f=c=>closetF==='all'||c.g===closetF||c.g==='u';
+  const sec=(t,sub,list)=>list.length?`<h3>${t}</h3>${sub?`<p class="sub">${sub}</p>`:''}<div class="cgrid">${list.map(c=>clTile(c,'shop',st)).join('')}</div>`:'';
+  body=`<div class="chips" style="margin-top:6px">${[['all','Everything'],['g','For girls'],['b','For boys']].map(([k,n])=>`<button class="chip${closetF===k?' on':''}" data-cf="${k}">${n}</button>`).join('')}</div>`
+   +sec('Free stuff','Take them, they cost nothing.',CL.filter(c=>c.r===0&&f(c)))
+   +sec('Today\'s specials',`Rare, Epic and Legendary picks. New ones in <b>${fmtLong((RDAY-Date.now()%RDAY)/1000)}</b>.`,CL.filter(c=>st.has(c.id)&&f(c)).sort((a,b)=>b.r-a.r))
+   +sec('Everyday clothes','',CL.filter(c=>c.r===1&&f(c)))
+   +sec('Not in the shop today','Get these from gift boxes or by trading.',CL.filter(c=>c.r>=2&&!st.has(c.id)&&f(c)).sort((a,b)=>b.r-a.r))}
+ else if(closetTab==='mine'){const mine=CL.filter(c=>S.wd[c.id]>0);
+  body=`<p class="sub" style="margin-top:8px">Everything you own from the Boutique, gift boxes and trades. Your starter clothes are in <b>Menu › Change my look</b>.</p>${mine.length?`<div class="cgrid">${mine.sort((a,b)=>b.r-a.r).map(c=>clTile(c,'mine',st)).join('')}</div>`:'<p>Nothing yet. Grab the free stuff in the Shop!</p>'}`}
+ else body=`<div class="gbox"><h3 style="margin-top:0">Free gift box</h3>${fl?`<p>Next free box in <b id="fbT">${fmtLong(fl/1000)}</b></p>`:'<p>A free gift box is ready for you!</p>'}<button class="btn2 g" data-fbox="1" ${fl?'disabled':''}>Take the free box</button></div>
+  <div class="gbox"><h3 style="margin-top:0">Your gift boxes: ${S.box|0}</h3><p class="sub">Each box has one piece of clothing (Common, Rare, Epic, or if you are lucky, Legendary) plus some coins. You also get boxes from levelling up and from daily gifts.</p><button class="btn2 p" data-obox="1" ${S.box>0?'':'disabled'}>Open a gift box</button></div>`;
+ return `<h2>Boutique</h2><div class="cpvw"><canvas id="cpv" width="236" height="300" aria-label="Your gardener trying on clothes"></canvas>${info}</div>
+  <div class="mtabs">${tabs.map(([k,n])=>`<button class="chip${closetTab===k?' on':''}" data-ctab="${k}">${n}</button>`).join('')}</div>${body}`}
+setInterval(()=>{if(curPanel!=='closet'||!S)return;const c=$('#cpv');if(!c)return;const g=c.getContext('2d'),t=performance.now()/1000,lk=closetSel?withItem(S.look,closetSel):S.look;
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,236,300);if(use3d){const c3=R3.preview(lk,t,{yaw:Math.sin(t*.6)*.5,pitch:.12,zoom:1});if(c3){g.drawImage(c3,0,0,236,300);return}}drawChar(g,118,255,lk,0,t*3,false,3)},50);
+
+/* ---------- joystick & action button ---------- */
+const joy={id:null,x:0,y:0,m:0},joyEl=$('#joy'),joyK=$('#joyK');
+function joyMove(e){const r=joyEl.getBoundingClientRect(),Rr=r.width/2,dx=e.clientX-(r.left+Rr),dy=e.clientY-(r.top+Rr),d=Math.hypot(dx,dy)||1,lim=Rr*.62,k=Math.min(1,d/lim);
+ joy.x=dx/d*k;joy.y=dy/d*k;joy.m=k<.18?0:k;const kd=Math.min(d,lim);joyK.style.transform=`translate(${dx/d*kd}px,${dy/d*kd}px)`}
+joyEl.addEventListener('pointerdown',e=>{e.preventDefault();joy.id=e.pointerId;try{joyEl.setPointerCapture(e.pointerId)}catch(_){}joyEl.classList.add('on');if(fish)fish=null;joyMove(e)});
+joyEl.addEventListener('pointermove',e=>{if(e.pointerId===joy.id)joyMove(e)});
+function joyEnd(e){if(e&&e.pointerId!==joy.id)return;joy.id=null;joy.x=joy.y=joy.m=0;joyK.style.transform='';joyEl.classList.remove('on')}
+for(const n of['pointerup','pointercancel','lostpointercapture'])joyEl.addEventListener(n,joyEnd);addEventListener('blur',()=>joyEnd());
+function aheadTile(){const a=me.a||0;for(const d of[22,6]){const i=tileAt(me.x+Math.sin(a)*d,me.y-8+Math.cos(a)*d);if(i>=0)return i}return -1}
+function tileVerb(i){const t=S.plot[i];if(t&&t.c&&t.p>=1)return'Pick';return{can:'Water',shovel:'Dig up',spr:'Place sprinkler',fert:'Grow Powder'}[S.sel]||'Plant'}
+function nearPlayer(){let b=null,bd=70;for(const[pk,o]of others){const d=Math.hypot(me.x-o.rx,me.y-o.ry);if(d<bd){bd=d;b=pk}}return b}
+function ctxAct(){if(!S||!playing||curPanel)return null;if(fish)return{l:fish.st==='bite'?'Reel in!':'Reel in',f:reel,hot:fish.st==='bite'};
+ const s=nearStall();if(s)return{l:s.n,f:()=>openPanel(s.id)};const i=aheadTile();if(i>=0)return{l:tileVerb(i),f:()=>doTile(i),i};
+ if(inPond(me.x,me.y,75))return{l:'Fish',f:()=>goFish()};const np=nearPlayer();if(np)return{l:'Trade',f:()=>startTrade(np)};return null}
+let actSig='',actCur=null;
+function updAct(){const c=ctxAct();actCur=c;const sig=c?c.l+(c.hot?1:0):'';if(sig!==actSig){actSig=sig;$('#actL').textContent=c?c.l:'Use';$('#actB').classList.toggle('off',!c);$('#actB').classList.toggle('hot',!!(c&&c.hot))}
+ if(c&&c.i!=null&&!hoverMouse){hover=c.i;tapUntil=performance.now()+300}}
+function doAct(){const c=actCur||ctxAct();if(c)c.f();else hint('Walk up to a shop, your garden, the pond or a friend first')}
+$('#actB').addEventListener('click',doAct);
+
+/* ---------- trading (rides on server presence) ---------- */
+let trade=null,trReq=null,trNo=null,tradeTab='w';const trDecl=new Set();
+const okItem=it=>Array.isArray(it)&&it.length===3&&typeof it[0]==='string'&&'wscmg'.includes(it[0])&&it[0].length===1&&typeof it[1]==='string'&&it[1].length<30&&Number.isInteger(it[2])&&it[2]>0&&it[2]<=99999&&(it[0]==='w'?!!CLI[it[1]]:it[0]==='s'?!!CR[it[1]]&&true:it[0]==='c'?!!CR[it[1].replace(/\*$/,'')]:it[1]==='$');
+const cleanOffer=o=>Array.isArray(o)?o.filter(okItem).slice(0,10).map(x=>[x[0],x[1],x[2]]):[];
+function haveN(t,k){if(t==='w')return S.wd[k]|0;if(t==='s')return S.seeds[k]|0;if(t==='c'){const id=k.replace(/\*$/,''),g=k.endsWith('*')?1:0;return S.crops[id]?S.crops[id][g]|0:0}if(t==='m')return S.coins|0;if(t==='g')return S.gems|0;return 0}
+function addN(t,k,n){if(t==='w')S.wd[k]=Math.max(0,(S.wd[k]|0)+n);else if(t==='s')S.seeds[k]=Math.max(0,(S.seeds[k]|0)+n);else if(t==='c'){const id=k.replace(/\*$/,''),g=k.endsWith('*')?1:0;S.crops[id]=S.crops[id]||[0,0];S.crops[id][g]=Math.max(0,(S.crops[id][g]|0)+n)}else if(t==='m')S.coins=Math.max(0,S.coins+n);else if(t==='g')S.gems=Math.max(0,S.gems+n)}
+function itemTxt([t,k,n]){if(t==='w'){const c=CLI[k];return `${esc(clName(c))} <span style="color:${RAR[c.r][1]};font-weight:700">${RAR[c.r][0]}</span>${n>1?' ×'+n:''}`}if(t==='m')return coin(n);if(t==='g')return gem(n);const id=k.replace(/\*$/,'');return `${t==='s'?esc(CR[id].n)+' seeds':(k.endsWith('*')?'Golden ':'')+esc(CR[id].n)} ×${n}`}
+const hsh=str=>{let h=5381;for(let i=0;i<str.length;i++)h=(h*33+str.charCodeAt(i))|0;return(h>>>0).toString(36)};
+function trHash(){if(!trade||!myPeer)return'';const a=JSON.stringify(trade.mine),b=JSON.stringify(trade.theirs);return hsh(myPeer<trade.p?a+'|'+b:b+'|'+a)}
+function trPres(){if(trade)return{p:trade.p,id:trade.id,o:trade.mine,r:trade.r,h:trade.r>=2?trHash():''};if(trNo&&performance.now()<trNo.until)return{p:trNo.p,id:trNo.id,x:1};return null}
+function showReq(){const el=$('#trReq');if(!trReq||!playing){el.classList.add('hide');return}$('#trReqT').textContent=trReq.n+' wants to trade with you!';el.classList.remove('hide')}
+$('#trYes').onclick=()=>{if(!trReq)return;const q=trReq;trReq=null;showReq();trade={p:q.p,id:q.id,mine:[],theirs:[],r:0,tr:0,t0:performance.now(),joined:false};pushPres(true);openPanel('trade')};
+$('#trNo').onclick=()=>{if(!trReq)return;trDecl.add(trReq.p+trReq.id);trNo={p:trReq.p,id:trReq.id,until:performance.now()+6000};trReq=null;showReq();pushPres(true)};
+function startTrade(pk){if(trade){if(trade.p!==pk)toast('Finish or cancel your other trade first');return openPanel('trade')}if(!others.has(pk))return;
+ trade={p:pk,id:Math.random().toString(36).slice(2,9),mine:[],theirs:[],r:0,tr:0,t0:performance.now(),joined:false};pushPres(true);openPanel('trade')}
+function endTrade(quiet){trade=null;if(curPanel==='trade'){curPanel=null;$('#panel').classList.add('hide')}pushPres(true)}
+let trSig='';
+function trSync(){if(!S)return;const now=performance.now();
+ if(!trade){let rq=null;for(const[pk,o]of others)if(o.tr&&!o.tr.x&&o.tr.r<3&&!trDecl.has(pk+o.tr.id)){rq={p:pk,id:o.tr.id,n:o.pr.n};break}
+  if((rq&&rq.id)!==(trReq&&trReq.id)){trReq=rq;if(rq)snd('bite')}showReq();return}
+ if(trReq){trReq=null;showReq()}
+ const o=others.get(trade.p);if(!o){toast('Your trade partner left');return endTrade()}
+ const t=o.tr;
+ if(t&&t.x&&t.id===trade.id){toast(o.pr.n+' said no thanks');return endTrade()}
+ if(t&&!t.x&&t.id!==trade.id&&!trade.joined&&!trade.mine.length&&trade.p<myPeer)trade.id=t.id;// both asked at once
+ if(t&&!t.x&&t.id===trade.id){trade.joined=true;trade.seen=now;const sg=JSON.stringify(t.o);
+  if(sg!==trade.tsig){trade.tsig=sg;trade.theirs=t.o;if(trade.r>0&&trade.r<3){trade.r=0;toast(o.pr.n+' changed their offer. Check it again.')}}
+  trade.tr=t.r;if(trade.r===2&&t.r>=2&&t.h===trHash())applyTrade()}
+ else if(trade.joined&&trade.r<3){if(now-(trade.seen||now)>5000){toast(o.pr.n+' closed the trade');return endTrade()}}
+ else if(!trade.joined&&now-trade.t0>40000){toast(o.pr.n+' did not answer the trade');return endTrade()}
+ const sig=JSON.stringify([trade.mine,trade.theirs,trade.r,trade.tr,trade.joined]);if(curPanel==='trade'&&sig!==trSig){trSig=sig;renderPanel()}}
+function applyTrade(){for(const[t,k,n]of trade.mine)if(haveN(t,k)<n){toast('You no longer have everything you offered');trade.r=0;pushPres(true);return}
+ for(const[t,k,n]of trade.mine)addN(t,k,-n);for(const[t,k,n]of trade.theirs)addN(t,k,n);S.look=fitLook(S.look);trade.r=3;snd('lvl');
+ toast(trade.theirs.length?'Trade done! Enjoy your new things.':trade.mine.length?'Gift sent!':'Trade done!');changed();persist();pushPres(true);const id=trade.id;setTimeout(()=>{if(trade&&trade.id===id)endTrade(true)},6000)}
+function trEdit(){if(trade.r===3)return false;trade.r=0;pushPres(true);return true}
+function trAdd(key,n){if(!trade||!trEdit())return;const[t,k]=key.split('|'),have=haveN(t,k),it=trade.mine.find(x=>x[0]===t&&x[1]===k),cur=it?it[2]:0,add=Math.min(n,have-cur);
+ if(add<=0)return toast('You have no more of that');if(it)it[2]+=add;else{if(trade.mine.length>=10)return toast('Up to 10 kinds of things per trade');trade.mine.push([t,k,add])}pushPres(true)}
+function trRemove(i){if(!trade||!trEdit())return;trade.mine.splice(i,1);pushPres(true)}
+function trReady(v){if(!trade||trade.r===3)return;if(v===2&&!(trade.r>=1&&trade.tr>=1))return;trade.r=v;pushPres(true);if(v===2)trSync()}
+function pPlayers(){const list=[...others].map(([pk,o])=>({pk,n:o.pr.n,d:Math.round(Math.hypot(me.x-o.rx,me.y-o.ry)/T)}));
+ return `<h2>Trade</h2><p class="sub">Swap clothes, seeds, crops, coins or gems with friends in this server. To send a gift, put your things in and leave their side empty.</p><div class="list">${list.length?list.map(p=>`<div class="row"><div class="info"><b>${esc(p.n)}</b><span>${p.d} steps away</span></div><button class="btn2 g" data-ptr="${esc(p.pk)}">Trade</button></div>`).join(''):'<p>Nobody else is here yet. Share your server code with friends!</p>'}</div>`}
+function pTrade(){if(!trade)return pPlayers();const o=others.get(trade.p),nm=esc(o?o.pr.n:'Friend'),me1=trade.r,th=trade.tr,done=trade.r===3;
+ const st=done?'<b style="color:#3f9e3a">Trade done!</b>':!trade.joined?`Waiting for ${nm} to say yes…`:me1===2?`You confirmed. Waiting for ${nm}…`:me1>=1&&th>=1?'You are both ready. Press <b>Confirm trade</b> to swap.':me1>=1?`You are ready. Waiting for ${nm} to press Ready…`:th>=1?`${nm} is ready. Add your things, then press Ready.`:'Add things you want to give, then press Ready.';
+ const box=(title,arr,mine,ok)=>`<div class="tbox${ok?' ok':''}"><h3>${title}</h3>${arr.length?arr.map((it,i)=>`<div class="ti"><span>${itemTxt(it)}</span>${mine&&!done?`<button class="btn2 w" data-trm="${i}">Remove</button>`:''}</div>`).join(''):`<span class="sub">${mine?'Nothing yet':'Nothing (a gift for you!)'}</span>`}</div>`;
+ const tabs=[['w','Clothes'],['s','Seeds'],['c','Crops'],['m','Coins & gems']];let pickL='';
+ if(tradeTab==='w')pickL=CL.filter(c=>S.wd[c.id]>0).sort((a,b)=>b.r-a.r).map(c=>[`w|${c.id}`,`${esc(clName(c))} <span style="color:${RAR[c.r][1]}">${RAR[c.r][0]}</span>`,S.wd[c.id]]);
+ else if(tradeTab==='s')pickL=CROPS.filter(c=>S.seeds[c.id]>0).map(c=>[`s|${c.id}`,esc(c.n)+' seeds',S.seeds[c.id]]);
+ else if(tradeTab==='c')pickL=Object.keys(S.crops).filter(k=>CR[k]).flatMap(k=>[[`c|${k}`,esc(CR[k].n),S.crops[k][0]|0],[`c|${k}*`,'Golden '+esc(CR[k].n),S.crops[k][1]|0]]).filter(x=>x[2]>0);
+ const addRows=tradeTab==='m'?`<div class="buy" style="justify-content:flex-start"><button class="btn2" data-ta="m|$" data-n="10">+10 ${coin('')}</button><button class="btn2" data-ta="m|$" data-n="100">+100 ${coin('')}</button><button class="btn2" data-ta="g|$" data-n="1">+1 ${gem('')}</button><span class="left">You have ${coin(S.coins)} ${gem(S.gems)}</span></div>`
+  :pickL.length?`<div class="list">${pickL.map(([key,n,q])=>`<div class="row"><div class="info"><b>${n}</b><span>You have ${q}</span></div><button class="btn2" data-ta="${key}" ${done?'disabled':''}>Add 1</button></div>`).join('')}</div>`:'<p class="sub">Nothing of this kind to give.</p>';
+ return `<h2>Trade with ${nm}</h2><p class="sub" aria-live="polite">${st}</p>
+  <div class="tcol">${box('You give',trade.mine,true,me1>=1)}${box(nm+' gives',trade.theirs,false,th>=1)}</div>
+  <div class="buy" style="justify-content:flex-start;margin-bottom:8px">${done?'<button class="btn2 g" data-close="1">Close</button>':`${me1===0?'<button class="btn2 g" data-tready="1">Ready</button>':me1===1?'<button class="btn2 w" data-tready="0">Not ready</button>':''}<button class="btn2 p" data-tready="2" ${me1>=1&&th>=1&&me1<2?'':'disabled'}>Confirm trade</button><button class="btn2 w" data-tcancel="1">Cancel</button>`}</div>
+  ${done?'':`<h3>Add your things</h3><div class="mtabs">${tabs.map(([k,n])=>`<button class="chip${tradeTab===k?' on':''}" data-tt="${k}">${n}</button>`).join('')}</div>${addRows}`}
+  <p class="note">Only trade with people you know. A trade happens only when both of you press Confirm.</p>`}
+
 /* ---------- update ---------- */
 function update(dt){tm+=dt;if(!playing||!S)return;const now=Date.now();
  let mx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),my=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
- const sp=S.owned.boots?215:155;me.mv=false;
+ let spd=1;if(!mx&&!my&&joy.m>0){mx=joy.x;my=joy.y;spd=joy.m<.62?.55:1}
+ const sp=(S.owned.boots?215:155)*spd;me.mv=false;me.spd=spd;
  if(use3d&&(mx||my)){const c=Math.cos(camYaw),s=Math.sin(camYaw),a=mx*c+my*s,b=-mx*s+my*c;mx=a;my=b}
  if((mx||my)&&!curPanel){me.tx=null;me.act=null;const l=Math.hypot(mx,my);me.x+=mx/l*sp*dt;me.y+=my/l*sp*dt;me.mv=true;me.a=Math.atan2(mx,my);me.d=Math.abs(mx)>Math.abs(my)?(mx<0?2:3):(my<0?1:0)}
  else if(me.tx!=null){const dx=me.tx-me.x,dy=me.ty-me.y,d=Math.hypot(dx,dy),reach=me.act?me.act.r:3;
   if(d<=reach){const a=me.act;me.tx=null;me.act=null;if(a)runAct(a)}else{const st=Math.min(d,sp*dt);me.x+=dx/d*st;me.y+=dy/d*st;me.mv=true;me.a=Math.atan2(dx,dy);me.d=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):(dy<0?1:0)}}
- me.x=clamp(me.x,12,W-12);me.y=clamp(me.y,40,H-8);if(me.mv){me.ph+=dt*11;if(!drag){const k=Math.pow(.08,dt);panX*=k;panY*=k}}else me.ph+=dt*2;
+ me.x=clamp(me.x,12,W-12);me.y=clamp(me.y,40,H-8);if(me.mv){me.ph+=dt*(me.tx!=null||spd>=1?11:7.5);if(!drag){const k=Math.pow(.08,dt);panX*=k;panY*=k}}else me.ph+=dt*2;
  if(fish){const pn=performance.now();if(me.mv)fish=null;else if(fish.st==='wait'&&pn>fish.biteAt){fish.st='bite';fish.end=pn+1900;snd('bite');floatT(fish.x,fish.y-14,'!','#ffe14a')}else if(fish.st==='bite'&&pn>fish.end){fish=null;snd('miss');toast('It got away! Tap the water again to cast.')}}
  // growth
  const rain=raining(),sw=sprWet(),gm=growMul(),si=seasonI();const gdt=Math.min(3*3600,Math.max(0,(now-lastGrow)/1000));lastGrow=now;let nReady=0,nGrow=0;
@@ -669,6 +854,7 @@ function update(dt){tm+=dt;if(!playing||!S)return;const now=Date.now();
  // fx
  FX=FX.filter(f=>(f.t+=dt)<1.4);PARTS=PARTS.filter(p=>{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=160*dt;return p.t<.7});
  for(const o of others.values()){const pr=o.pr;const k=Math.min(1,dt*10);const dx=pr.x-o.rx,dy=pr.y-o.ry;o.mv=Math.hypot(dx,dy)>1.5;o.rx+=dx*k;o.ry+=dy*k;o.ph+=dt*(o.mv?11:2)}
+ updAct();if(trade&&tm-(trade.chk||0)>1){trade.chk=tm;trSync()}
  pushPres(false);
  if(now-lastSave>10000){lastSave=now;persist(false)}}
 
@@ -766,7 +952,7 @@ function frame(t){const dt=Math.min(.1,(t-last)/1000);last=t;lastDt=dt;try{updat
 function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);cv.style.width=VW+'px';cv.style.height=VH+'px';baseZ=VW<600?clamp(VW/360,.9,1.3):clamp(Math.min(VW/760,VH/560),.6,1.5);setZoom(baseZ*uz);if(use3d)R3.resize(VW,VH)}
 try{let pref=null;try{pref=localStorage.getItem('sprout-gfx')}catch(e){}if(window.Sprout3D&&pref!=='2d'){R3=Sprout3D.create($('#cv3'),{W,H,T,PAD,PW,PH,PLOTS,STALLS,PATHS,POND,DECO,SEASONS,CROPS,CR,EXPAND,NPC,SKIN,HAIRC,CLOTH,mul});use3d=!!R3;if(use3d)$('#cv3').classList.remove('hide')}}catch(e){console.error(e);R3=null;use3d=false}
 addEventListener('resize',resize);resize();
-if(location.hash==='#dbg')window.__sg={get S(){return S},me,cam(y,p,z){camYaw=y;camPitch=p;uz=z},fish(){goFish()},ch(){changed()},mk(l,c){if(l)draft=cleanLook(Object.assign({},draft,l));if(c)pvCam=Object.assign(pvCam,c);renderMk()},pick(x,y){return toWorld({clientX:x,clientY:y})},st(){return{tx:me.tx,ty:me.ty,act:me.act,playing,use3d,fish,hover}}};requestAnimationFrame(frame);
+if(location.hash==='#dbg')window.__sg={get S(){return S},me,tc:i=>tileCenter(i),cam(y,p,z){camYaw=y;camPitch=p;uz=z},fish(){goFish()},ch(){changed()},mk(l,c){if(l)draft=cleanLook(Object.assign({},draft,l));if(c)pvCam=Object.assign(pvCam,c);renderMk()},pick(x,y){return toWorld({clientX:x,clientY:y})},st(){return{tx:me.tx,ty:me.ty,act:me.act,playing,use3d,fish,hover}}};requestAnimationFrame(frame);
 
 /* ---------- save ---------- */
 async function persist(force){if(!S)return;S.t=Date.now();const js=JSON.stringify(S);try{localStorage.setItem(KEY(),js)}catch(e){}
@@ -784,14 +970,16 @@ function offline(){const sec=Math.min(3*3600,(Date.now()-(S.t||Date.now()))/1000
 /* ---------- multiplayer ---------- */
 let presT=0,presSig='';
 function pushPres(force){if(!sr||!S)return;const now=performance.now();if(!force&&now-presT<110)return;presT=now;
- const p={n:S.name.slice(0,16),l:S.look,x:Math.round(me.x),y:Math.round(me.y),d:me.d,s:mySlot,e:S.exp,g:encodePlot(),pt:S.petOn.slice(0,3),sy:me.say==null?null:[me.say,Math.round(me.sayAt)]};
+ const p={n:S.name.slice(0,16),l:S.look,x:Math.round(me.x),y:Math.round(me.y),d:me.d,s:mySlot,e:S.exp,g:encodePlot(),pt:S.petOn.slice(0,3),sy:me.say==null?null:[me.say,Math.round(me.sayAt)],tr:trPres()};
  const sig=JSON.stringify(p);if(sig===presSig)return;presSig=sig;sr.presence(p).catch(()=>{})}
-function cleanLook(l){l=upLook(l&&typeof l==='object'?l:{});const o={v:2};for(const[k,m]of[['sk',SKIN.length],['hs',HAIRS.length],['hc',HAIRC.length],['of',4],['c1',CLOTH.length],['c2',CLOTH.length],['sh',3],['sc',CLOTH.length],['ac',16],['ex',4]])o[k]=clamp(Math.floor(+l[k]||0),0,m-1);return o}
-function onSrvPeers(ch){const seen=new Set();for(const p of ch.peers){if(p.sameTab){myPeer=p.peer;continue}const q=p.presence||{};if(typeof q.x!=='number'||typeof q.y!=='number')continue;seen.add(p.peer);
+function cleanLook(l){l=upLook(l&&typeof l==='object'?l:{});const o={v:2};for(const[k,m]of[['sk',SKIN.length],['hs',HAIRS.length],['hc',HAIRC.length],['of',OUTFITS.length],['c1',CLOTH.length],['c2',CLOTH.length],['sh',SHOES.length],['sc',CLOTH.length],['ac',256],['ex',4],['ht',HATS.length]])o[k]=clamp(Math.floor(+l[k]||0),0,m-1);return o}
+function onSrvPeers(ch){const seen=new Set();for(const p of ch.peers)if(p.sameTab)myPeer=p.peer;for(const p of ch.peers){if(p.sameTab){myPeer=p.peer;continue}const q=p.presence||{};if(typeof q.x!=='number'||typeof q.y!=='number')continue;seen.add(p.peer);
   const pr={n:String(q.n||'Friend').slice(0,16),l:cleanLook(q.l),x:clamp(q.x,0,W),y:clamp(q.y,0,H),d:clamp(q.d|0,0,3),s:clamp(q.s|0,0,5),e:clamp(q.e|0,0,5),g:String(q.g||'').slice(0,PW*PH*2),pt:Array.isArray(q.pt)?q.pt.filter(x=>PT[x]).slice(0,3):[]};
   let o=others.get(p.peer);if(!o){o={rx:pr.x,ry:pr.y,ph:0,say:null,sayAt:0,lastSy:''};others.set(p.peer,o)}o.pr=pr;
-  const sy=Array.isArray(q.sy)?q.sy:null,sk=sy?sy.join():'';if(sy&&sk!==o.lastSy){o.lastSy=sk;o.say=clamp(sy[0]|0,0,EMOTES.length-1);o.sayAt=performance.now()}}
+  const sy=Array.isArray(q.sy)?q.sy:null,sk=sy?sy.join():'';if(sy&&sk!==o.lastSy){o.lastSy=sk;o.say=clamp(sy[0]|0,0,EMOTES.length-1);o.sayAt=performance.now()}
+  const qt=q.tr;o.tr=qt&&typeof qt==='object'&&myPeer&&qt.p===myPeer?{id:String(qt.id||'').slice(0,12),o:cleanOffer(qt.o),r:clamp(qt.r|0,0,3),h:String(qt.h||'').slice(0,16),x:!!qt.x}:null}
  for(const k of[...others.keys()])if(!seen.has(k))others.delete(k);
+ trSync();
  if(playing&&sr){for(const[pk,o]of others)if(o.pr.s===mySlot&&myPeer&&pk<myPeer){const u=new Set([...others.values()].map(x=>x.pr.s));let s=0;while(u.has(s)&&s<6)s++;if(s<6){mySlot=s;toast('You moved to plot '+(s+1))}break}
   lobbyPres()}}
 function lobbyPres(){if(!room)return;room.presence({srv:srvCode,c:others.size+1,pub:!!(srvCode&&srvPub),rk:myRareKey(),rb:S?{r:restockId(),c:Object.assign({},boughtOf('r'))}:null}).catch(()=>{})}
@@ -803,7 +991,7 @@ async function joinServer(code,host){if(!room){toast('Can\'t reach the game serv
  if(host&&others.size){await sr.leave().catch(()=>{});sr=null;srvCode=null;others.clear();return 'taken'}
  const u=new Set([...others.values()].map(o=>o.pr.s));let s=0;while(u.has(s)&&s<6)s++;if(s>=6){await sr.leave().catch(()=>{});sr=null;srvCode=null;others.clear();toast('That server is full (6 gardeners).');return false}
  mySlot=s;lobbyPres();return true}
-function leaveServer(){if(sr){sr.leave().catch(()=>{});sr=null}srvCode=null;srvPub=false;others.clear();mySlot=0;presSig='';lobbyPres()}
+function leaveServer(){if(trade)endTrade(true);trReq=null;showReq();if(sr){sr.leave().catch(()=>{});sr=null}srvCode=null;srvPub=false;others.clear();mySlot=0;presSig='';lobbyPres()}
 function renderOpen(){const el=$('#openList');if(!room){el.innerHTML='<p class="sub">Connecting to the game servers… Solo play works even without internet.</p>';return}
  const m=new Map();for(const p of room.peers()){if(p.sameTab)continue;const s=p.presence&&p.presence.pub&&p.presence.srv;if(typeof s==='string'&&/^[A-Z0-9]{4}$/.test(s))m.set(s,Math.max(m.get(s)||0,clamp(p.presence.c|0,1,6)))}
  el.innerHTML=m.size?[...m].map(([k,n])=>`<div class="row"><div class="info"><b>Server ${esc(k)}</b><span>${n} gardener${n>1?'s':''} playing</span></div><button class="btn2 g" data-join="${esc(k)}" ${n>=6?'disabled':''}>Join</button></div>`).join(''):'<p class="sub">No open servers right now. Make one and share the code with your friends!</p>'}
@@ -811,25 +999,25 @@ $('#openList').addEventListener('click',async e=>{const b=e.target.closest('[dat
 
 /* ---------- screens ---------- */
 function showScr(id){$('#scr').classList.toggle('hide',!id);for(const s of['sTitle','sMake','sSrv'])$('#'+s).classList.toggle('hide',s!==id);
- const g=!id;playing=g&&!!S;for(const s of['#hud','#tasksMini','#barWrap','#camCtl'])$(s).classList.toggle('hide',!g);$('#emo').classList.toggle('hide',!(g&&srvCode))}
+ const g=!id;playing=g&&!!S;for(const s of['#hud','#tasksMini','#barWrap','#camCtl','#joy','#actB'])$(s).classList.toggle('hide',!g);if(!g)try{joyEnd()}catch(e){}$('#emo').classList.toggle('hide',!(g&&srvCode))}
 let draft=null,mkRet='srv',mkTab=0,pvCam={yaw:0,pitch:.12,zoom:1};
 function showMake(ret){mkRet=ret;draft=cleanLook(S?S.look:LOOK_G);$('#mkName').value=S?S.name:(acct?acct.u:'');pvCam={yaw:0,pitch:.12,zoom:1};renderMk();showScr('sMake')}
-function chipRow(label,key,names){return `<div class="opt"><b>${label}</b><div class="chips">${names.map((n,i)=>`<button class="chip${draft[key]===i?' on':''}" data-k="${key}" data-v="${i}">${n}</button>`).join('')}</div></div>`}
+function chipRow(label,key,names,pre){return `<div class="opt"><b>${label}</b><div class="chips">${names.map((n,i)=>pre&&!owns(pre+i)?'':`<button class="chip${draft[key]===i?' on':''}" data-k="${key}" data-v="${i}">${n}</button>`).join('')}</div></div>`}
 function swRow(label,key,cols){return `<div class="opt"><b>${label}</b><div class="chips">${cols.map((c,i)=>`<button class="sw${draft[key]===i?' on':''}" style="background:${c}" data-k="${key}" data-v="${i}" aria-label="${label} ${i+1}"></button>`).join('')}</div></div>`}
 $('#mkOpts').innerHTML='<div class="opt"><b>Your name</b><input type="text" id="mkName" maxlength="16" placeholder="Gardener name"></div><div id="mkRows"></div>';
 const MKTABS=['Skin','Hair','Outfit','Shoes','Extras','Face'];
 function renderMk(){const t=mkTab;$('#mkRows').innerHTML=`<div class="mtabs" role="tablist">${MKTABS.map((n,i)=>`<button class="chip${t===i?' on':''}" role="tab" aria-selected="${t===i}" data-tab="${i}">${n}</button>`).join('')}</div>`
  +(t===0?swRow('Skin tone','sk',SKIN)
  :t===1?chipRow('Hairstyle','hs',HAIRS)+swRow('Hair colour','hc',HAIRC)
- :t===2?chipRow('Outfit','of',OUTFITS)+swRow('Main colour','c1',CLOTH)+swRow('Second colour','c2',CLOTH)
- :t===3?chipRow('Shoes','sh',SHOES)+swRow('Shoe colour','sc',CLOTH)
- :t===4?`<div class="opt"><b>Accessories (tap to put on or take off)</b><div class="chips">${ACCS.map((n,i)=>`<button class="chip${draft.ac&(1<<i)?' on':''}" aria-pressed="${!!(draft.ac&(1<<i))}" data-acc="${1<<i}">${n}</button>`).join('')}</div></div>`
- :chipRow('Expression','ex',FACES))}
+ :t===2?chipRow('Outfit','of',OUTFITS,'o')+swRow('Main colour','c1',CLOTH)+swRow('Second colour','c2',CLOTH)
+ :t===3?chipRow('Shoes','sh',SHOES,'s')+swRow('Shoe colour','sc',CLOTH)
+ :t===4?chipRow('Hat','ht',HATS,'h')+`<div class="opt"><b>Extras (tap to put on or take off)</b><div class="chips">${ACCS.map((n,i)=>!owns('a'+(1<<i))?'':`<button class="chip${draft.ac&(1<<i)?' on':''}" aria-pressed="${!!(draft.ac&(1<<i))}" data-acc="${1<<i}">${n}</button>`).join('')}</div></div>`
+ :chipRow('Expression','ex',FACES))+(t>=2&&t<=4?`<p class="note">Get more clothes, hats and extras in the <b>Boutique</b> during the game. Free gift boxes every 3 hours!</p>`:'')}
 $('#mkRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab!=null)mkTab=+b.dataset.tab;else if(b.dataset.acc!=null)draft.ac^=+b.dataset.acc;else draft[b.dataset.k]=+b.dataset.v;renderMk()});
-$('#mkRand').onclick=()=>{draft={v:2,sk:draft.sk,hs:ri(0,HAIRS.length-1),hc:ri(0,HAIRC.length-1),of:ri(0,3),c1:ri(0,11),c2:ri(0,11),sh:ri(0,2),sc:ri(0,11),ac:ri(0,15),ex:ri(0,3)};renderMk()};
+$('#mkRand').onclick=()=>{const ow=(p,n)=>pick([...Array(n).keys()].filter(i=>owns(p+i)));draft=fitLook({v:2,sk:draft.sk,hs:ri(0,HAIRS.length-1),hc:ri(0,HAIRC.length-1),of:ow('o',OUTFITS.length),c1:ri(0,11),c2:ri(0,11),sh:ow('s',SHOES.length),sc:ri(0,11),ac:ri(0,255),ex:ri(0,3),ht:R()<.5?0:ow('h',HATS.length)});renderMk()};
 $('#mkReset').onclick=()=>{draft=Object.assign({},LOOK_G);pvCam={yaw:0,pitch:.12,zoom:1};renderMk()};
 $('#mkCam').onclick=()=>{pvCam={yaw:0,pitch:.12,zoom:1}};
-$('#mkDone').onclick=()=>{const nm=($('#mkName').value||'').trim().slice(0,16)||(acct?acct.u:'Gardener');if(!S){S=newSave(nm,draft)}else{S.name=nm;S.look=draft}changed();persist();if(mkRet==='game')showScr(null);else showSrv()};
+$('#mkDone').onclick=()=>{const nm=($('#mkName').value||'').trim().slice(0,16)||(acct?acct.u:'Gardener');if(!S){S=newSave(nm,fitLook(draft))}else{S.name=nm;S.look=fitLook(draft)}changed();persist();if(mkRet==='game')showScr(null);else showSrv()};
 const pvEl=$('#pv'),pv=pvEl.getContext('2d');
 {const pts=new Map();let pd=0;
  pvEl.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});try{pvEl.setPointerCapture(e.pointerId)}catch(_){}pd=0});
@@ -845,7 +1033,7 @@ $('#hostB').onclick=async()=>{if(!room)return joinServer('');const A='ABCDEFGHJK
 $('#joinB').onclick=async()=>{if(await joinServer($('#codeIn').value))startPlay()};
 $('#codeIn').addEventListener('keydown',async e=>{if(e.key==='Enter'&&await joinServer($('#codeIn').value))startPlay()});
 $('#lookB').onclick=()=>showMake('srv');
-function dailyGift(){if(!S.daily||typeof S.daily!=='object')S.daily={d:0,n:0};const d=Math.floor(Date.now()/RDAY);if(S.daily.d===d)return;S.daily.n=S.daily.d===d-1?Math.min(7,(S.daily.n|0)+1):1;S.daily.d=d;const n=S.daily.n,c=15+n*10,g=n>=7?3:n>=3?1:0;S.coins+=c;S.gems+=g;changed();setTimeout(()=>{snd('gem');toast(`Daily gift, day ${n}: +${c} coins${g?` +${g} gem${g>1?'s':''}`:''}. Come back tomorrow for more!`)},1500)}
+function dailyGift(){if(!S.daily||typeof S.daily!=='object')S.daily={d:0,n:0};const d=Math.floor(Date.now()/RDAY);if(S.daily.d===d)return;S.daily.n=S.daily.d===d-1?Math.min(7,(S.daily.n|0)+1):1;S.daily.d=d;const n=S.daily.n,c=15+n*10,g=n>=7?3:n>=3?1:0,bx=n>=7?2:n>=3?1:0;S.coins+=c;S.gems+=g;S.box=(S.box|0)+bx;changed();setTimeout(()=>{snd('gem');toast(`Daily gift, day ${n}: +${c} coins${g?` +${g} gem${g>1?'s':''}`:''}${bx?` +${bx} gift box${bx>1?'es':''}`:''}. Come back tomorrow for more!`)},1500)}
 function startPlay(){fish=null;lastGrow=Math.max(lastGrow,Date.now()-1000*60*60*3);const[x,y]=plotOrigin(mySlot),[w,h]=dims();me.x=x+w*T/2;me.y=y+h*T+28;me.tx=null;me.act=null;panX=panY=0;barSig='';showScr(null);renderBar();updHud();updTasks();lobbyPres();refreshRare();if(S.seen)dailyGift();if(!S.seen){S.seen=1;setTimeout(()=>openPanel('help'),400)}else if(!S.seenCam){S.seenCam=1;setTimeout(()=>toast('New: drag the map to look around, and pinch or scroll to zoom.'),800)}}
 setInterval(()=>{if(playing)refreshRare().then(()=>{if(curPanel==='seeds')renderPanel()})},30000);
 
