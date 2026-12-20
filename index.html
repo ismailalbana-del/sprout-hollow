@@ -722,15 +722,15 @@ function buyCl(id){const c=CLI[id];if(!c)return;const[pc,pg]=clPrice(c);if(c.r>=
  S.coins-=pc;S.gems-=pg;S.wd[id]=(S.wd[id]|0)+1;snd(c.r>=3?'gem':'buy');toast(`Got the ${clName(c)}!${owns(id)&&!wearing(id)?' Tap Wear it to put it on.':''}`);changed()}
 let closetTab='shop',closetF='all',closetSel=null,boxWon=null;
 const THUMB={},thumbQ=[];let thumbBusy=false;
-const THV='v6a';try{const c=JSON.parse(localStorage.getItem('sprout-thumbs')||'null');if(c&&c.v===THV&&(!!window.Sprout3D)===c.d)Object.assign(THUMB,c.t)}catch(e){}
+const THV='v6b';try{const c=JSON.parse(localStorage.getItem('sprout-thumbs')||'null');if(c&&c.v===THV&&(!!window.Sprout3D)===c.d)Object.assign(THUMB,c.t)}catch(e){}
 function thumbLook(c){const base=c.g==='b'||(c.g==='u'&&c.v%2)?{v:2,sk:2,hs:5,hc:1,of:0,c1:6,c2:9,sh:0,sc:10,ac:0,ex:0,ht:0}:{v:2,sk:1,hs:3,hc:2,of:1,c1:0,c2:9,sh:1,sc:0,ac:0,ex:0,ht:0};
  if(c.k==='o'){base.c1=[0,6,2,8,7,1,0,8,6,3,7,2,6,8,6,1][c.v];base.c2=[9,7,9,9,1,6,9,9,1,6,1,6,1,9,10,9][c.v]}if(c.k==='h'){base.c2=[0,6,0,0,0,0,0,6,8,0][c.v];base.c1=6}if(c.k==='s')base.sc=[0,0,0,6,0,3][c.v];if(c.k==='a'&&c.v===32)base.c2=1;
  return cleanLook(withItem(base,c.id))}
-function thumbCam(c){if(c.k==='h')return{yaw:.35,pitch:.2,zoom:1.85,ty:1.42};if(c.k==='s')return{yaw:.5,pitch:.42,zoom:3.2,ty:.1};if(c.k==='a')return c.v===16?{yaw:2.7,pitch:.15,zoom:1.5,ty:.9}:c.v===128?{yaw:.25,pitch:.1,zoom:2.6,ty:1.22}:{yaw:.2,pitch:.12,zoom:2.2,ty:.98};return{yaw:.3,pitch:.1,zoom:1.12,ty:.8}}
-function makeThumb(c){const cv=document.createElement('canvas');cv.width=120;cv.height=150;const g=cv.getContext('2d'),lk=thumbLook(c),cam=thumbCam(c);
- let ok=false;if(use3d&&R3){const c3=R3.preview(lk,1.2,cam);if(c3){g.drawImage(c3,0,0,120,150);ok=true}}
- if(!ok){const gr=g.createLinearGradient(0,0,0,150);gr.addColorStop(0,'#ffe6f0');gr.addColorStop(1,'#e6ecff');g.fillStyle=gr;g.fillRect(0,0,120,150);const z=c.k==='h'?4.2:c.k==='s'?4.5:2.1,y=c.k==='h'?215:c.k==='s'?40:128;drawChar(g,60,y,lk,0,0,false,z)}
- return cv.toDataURL('image/jpeg',.82)}
+function thumbCam(c){if(c.k==='h')return{yaw:.35,pitch:.2,zoom:1.85,ty:1.42};if(c.k==='s')return{yaw:.5,pitch:.5,zoom:1.9,ty:.12};if(c.k==='a')return c.v===16?{yaw:2.7,pitch:.15,zoom:1.5,ty:.9}:c.v===128?{yaw:.25,pitch:.1,zoom:2.6,ty:1.22}:{yaw:.2,pitch:.12,zoom:2.2,ty:.98};return{yaw:.3,pitch:.1,zoom:1.12,ty:.8}}
+function makeThumb(c){const cv=document.createElement('canvas');cv.width=240;cv.height=300;const g=cv.getContext('2d');g.imageSmoothingQuality='high';const lk=thumbLook(c),cam=thumbCam(c);
+ let ok=false;if(use3d&&R3){const c3=R3.preview(lk,1.2,cam);if(c3){g.drawImage(c3,0,0,240,300);ok=true}}
+ if(!ok){g.scale(2,2);const gr=g.createLinearGradient(0,0,0,150);gr.addColorStop(0,'#ffe6f0');gr.addColorStop(1,'#e6ecff');g.fillStyle=gr;g.fillRect(0,0,120,150);const z=c.k==='h'?4.2:c.k==='s'?4.5:2.1,y=c.k==='h'?215:c.k==='s'?40:128;drawChar(g,60,y,lk,0,0,false,z)}
+ return cv.toDataURL('image/jpeg',.9)}
 function thumb(id){if(THUMB[id])return THUMB[id];if(!thumbQ.includes(id))thumbQ.push(id);if(!thumbBusy){thumbBusy=true;setTimeout(thumbStep,30)}return''}
 function thumbStep(){const id=thumbQ.shift();if(id&&CLI[id]){try{THUMB[id]=makeThumb(CLI[id])}catch(e){THUMB[id]='x'}}
  if(thumbQ.length){setTimeout(thumbStep,16);return}thumbBusy=false;try{localStorage.setItem('sprout-thumbs',JSON.stringify({v:THV,d:!!window.Sprout3D,t:THUMB}))}catch(e){}
@@ -763,10 +763,10 @@ function pCloset(){const st=boutStock(),fl=freeBoxLeft(),sel=closetSel&&CLI[clos
   body=`<p class="sub" style="margin-top:8px">Everything you own from the Boutique, gift boxes and trades. Your starter clothes are in <b>Menu › Change my look</b>.</p>${mine.length?`<div class="cgrid">${mine.sort((a,b)=>b.r-a.r).map(c=>clTile(c,'mine',st)).join('')}</div>`:'<p>Nothing yet. Grab the free stuff in the Shop!</p>'}`}
  else body=`<div class="gbox"><h3 style="margin-top:0">Free gift box</h3>${fl?`<p>Next free box in <b id="fbT">${fmtLong(fl/1000)}</b></p>`:'<p>A free gift box is ready for you!</p>'}<button class="btn2 g" data-fbox="1" ${fl?'disabled':''}>Take the free box</button></div>
   <div class="gbox"><h3 style="margin-top:0">Your gift boxes: ${S.box|0}</h3><p class="sub">Each box has one piece of clothing (Common, Rare, Epic, or if you are lucky, Legendary) plus some coins. You also get boxes from levelling up and from daily gifts.</p><button class="btn2 p" data-obox="1" ${S.box>0?'':'disabled'}>Open a gift box</button></div>`;
- return `<h2>Boutique</h2><div class="cpvw"><canvas id="cpv" width="236" height="300" aria-label="Your gardener trying on clothes"></canvas>${info}</div>
+ return `<h2>Boutique</h2><div class="cpvw"><canvas id="cpv" width="472" height="600" aria-label="Your gardener trying on clothes"></canvas>${info}</div>
   <div class="mtabs">${tabs.map(([k,n])=>`<button class="chip${closetTab===k?' on':''}" data-ctab="${k}">${n}</button>`).join('')}</div>${body}`}
 setInterval(()=>{if(curPanel!=='closet'||!S||thumbBusy)return;const c=$('#cpv');if(!c)return;const g=c.getContext('2d'),t=performance.now()/1000,lk=closetSel?withItem(S.look,closetSel):S.look;
- g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,236,300);if(use3d){const c3=R3.preview(lk,t,{yaw:Math.sin(t*.6)*.5,pitch:.12,zoom:1});if(c3){g.drawImage(c3,0,0,236,300);return}}drawChar(g,118,255,lk,0,t*3,false,3)},50);
+ g.setTransform(2,0,0,2,0,0);g.imageSmoothingQuality='high';g.clearRect(0,0,236,300);if(use3d){const c3=R3.preview(lk,t,{yaw:Math.sin(t*.6)*.5,pitch:.12,zoom:1});if(c3){g.drawImage(c3,0,0,236,300);return}}drawChar(g,118,255,lk,0,t*3,false,3)},50);
 
 /* ---------- joystick & action button ---------- */
 const joy={id:null,x:0,y:0,m:0},joyEl=$('#joy'),joyK=$('#joyK');
