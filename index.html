@@ -275,6 +275,7 @@ const SHOES=['Sneakers','Mary Janes','Boots','High-tops','Glitter flats','Rain b
 const ACCS=['Cat-ear headband','Round glasses','Hair bow','Backpack','Fairy wings','Cozy scarf','Gold necklace','Star sunglasses'];
 const HATS=['No hat','Baseball cap','Beanie','Flower crown','Sun hat','Gold crown','Tiara','Headphones','Party hat','Pirate hat'];
 const FACES=['Happy smile','Surprised','Winking','Starry eyes'];
+const EYEC=['#7a4a26','#2f78d8','#2e9e5b','#8a4fd8','#e0457f','#3a3a52'];
 const LOOK_G={v:2,sk:1,hs:0,hc:2,of:1,c1:0,c2:9,sh:1,sc:10,ac:4,ex:0},LOOK_B={v:2,sk:2,hs:5,hc:0,of:0,c1:6,c2:7,sh:0,sc:9,ac:0,ex:0};
 function upLook(l){if(l.v===2)return l;const g=+l.g||0,ts=+l.ts||0,bs=+l.bs||0;return{v:2,sk:l.sk,hs:[5,6,5,3,3,0,2,1][+l.hs||0],hc:l.hc,of:ts===3?0:ts===2?1:ts===1?2:ts===4?3:(bs===2||g?2:0),c1:l.tc,c2:l.bc,sh:g?1:0,sc:10,ac:+l.ht===5?4:0,ex:0}}
 function to2d(L){return{g:L.hs<5?1:0,sk:L.sk,hs:[5,7,6,4,5,0,1][L.hs]||0,hc:L.hc,ts:[3,2,1,4,4,3,2,2,4,1,3,1,4,2,1,2][L.of]||0,tc:L.c1,bs:L.of===2||L.of===10?2:0,bc:L.c2,ht:(L.ac&4)?5:0}}
@@ -721,7 +722,7 @@ function buyCl(id){const c=CLI[id];if(!c)return;const[pc,pg]=clPrice(c);if(c.r>=
  S.coins-=pc;S.gems-=pg;S.wd[id]=(S.wd[id]|0)+1;snd(c.r>=3?'gem':'buy');toast(`Got the ${clName(c)}!${owns(id)&&!wearing(id)?' Tap Wear it to put it on.':''}`);changed()}
 let closetTab='shop',closetF='all',closetSel=null,boxWon=null;
 const THUMB={},thumbQ=[];let thumbBusy=false;
-const THV='v5c';try{const c=JSON.parse(localStorage.getItem('sprout-thumbs')||'null');if(c&&c.v===THV&&(!!window.Sprout3D)===c.d)Object.assign(THUMB,c.t)}catch(e){}
+const THV='v6a';try{const c=JSON.parse(localStorage.getItem('sprout-thumbs')||'null');if(c&&c.v===THV&&(!!window.Sprout3D)===c.d)Object.assign(THUMB,c.t)}catch(e){}
 function thumbLook(c){const base=c.g==='b'||(c.g==='u'&&c.v%2)?{v:2,sk:2,hs:5,hc:1,of:0,c1:6,c2:9,sh:0,sc:10,ac:0,ex:0,ht:0}:{v:2,sk:1,hs:3,hc:2,of:1,c1:0,c2:9,sh:1,sc:0,ac:0,ex:0,ht:0};
  if(c.k==='o'){base.c1=[0,6,2,8,7,1,0,8,6,3,7,2,6,8,6,1][c.v];base.c2=[9,7,9,9,1,6,9,9,1,6,1,6,1,9,10,9][c.v]}if(c.k==='h'){base.c2=[0,6,0,0,0,0,0,6,8,0][c.v];base.c1=6}if(c.k==='s')base.sc=[0,0,0,6,0,3][c.v];if(c.k==='a'&&c.v===32)base.c2=1;
  return cleanLook(withItem(base,c.id))}
@@ -969,7 +970,7 @@ function frame(t){const dt=Math.min(.1,(t-last)/1000);last=t;lastDt=dt;try{updat
 function resize(){DPR=Math.min(2,devicePixelRatio||1);VW=innerWidth;VH=innerHeight;cv.width=Math.round(VW*DPR);cv.height=Math.round(VH*DPR);cv.style.width=VW+'px';cv.style.height=VH+'px';baseZ=VW<600?clamp(VW/360,.9,1.3):clamp(Math.min(VW/760,VH/560),.6,1.5);setZoom(baseZ*uz);if(use3d)R3.resize(VW,VH)}
 try{let pref=null;try{pref=localStorage.getItem('sprout-gfx')}catch(e){}if(window.Sprout3D&&pref!=='2d'){R3=Sprout3D.create($('#cv3'),{W,H,T,PAD,PW,PH,PLOTS,STALLS,PATHS,POND,DECO,SEASONS,CROPS,CR,EXPAND,NPC,SKIN,HAIRC,CLOTH,mul});use3d=!!R3;if(use3d)$('#cv3').classList.remove('hide')}}catch(e){console.error(e);R3=null;use3d=false}
 addEventListener('resize',resize);resize();
-if(location.hash==='#dbg')window.__sg={get S(){return S},me,tc:i=>tileCenter(i),cam(y,p,z){camYaw=y;camPitch=p;uz=z},fish(){goFish()},ch(){changed()},mk(l,c){if(l)draft=cleanLook(Object.assign({},draft,l));if(c)pvCam=Object.assign(pvCam,c);renderMk()},pick(x,y){return toWorld({clientX:x,clientY:y})},st(){return{tx:me.tx,ty:me.ty,act:me.act,playing,use3d,fish,hover}}};requestAnimationFrame(frame);
+if(location.hash==='#dbg')window.__sg={get S(){return S},me,tc:i=>tileCenter(i),pv(l,c){const c3=R3&&R3.preview(cleanLook(l),1,c);return c3?c3.toDataURL('image/png'):null},cam(y,p,z){camYaw=y;camPitch=p;uz=z},fish(){goFish()},ch(){changed()},mk(l,c){if(l)draft=cleanLook(Object.assign({},draft,l));if(c)pvCam=Object.assign(pvCam,c);renderMk()},pick(x,y){return toWorld({clientX:x,clientY:y})},st(){return{tx:me.tx,ty:me.ty,act:me.act,playing,use3d,fish,hover}}};requestAnimationFrame(frame);
 
 /* ---------- save ---------- */
 async function persist(force){if(!S)return;S.t=Date.now();const js=JSON.stringify(S);try{localStorage.setItem(KEY(),js)}catch(e){}
@@ -989,7 +990,7 @@ let presT=0,presSig='';
 function pushPres(force){if(!sr||!S)return;const now=performance.now();if(!force&&now-presT<110)return;presT=now;
  const p={n:S.name.slice(0,16),l:S.look,x:Math.round(me.x),y:Math.round(me.y),d:me.d,s:mySlot,e:S.exp,g:encodePlot(),pt:S.petOn.slice(0,3),sy:me.say==null?null:[me.say,Math.round(me.sayAt)],tr:trPres()};
  const sig=JSON.stringify(p);if(sig===presSig)return;presSig=sig;sr.presence(p).catch(()=>{})}
-function cleanLook(l){l=upLook(l&&typeof l==='object'?l:{});const o={v:2};for(const[k,m]of[['sk',SKIN.length],['hs',HAIRS.length],['hc',HAIRC.length],['of',OUTFITS.length],['c1',CLOTH.length],['c2',CLOTH.length],['sh',SHOES.length],['sc',CLOTH.length],['ac',256],['ex',4],['ht',HATS.length]])o[k]=clamp(Math.floor(+l[k]||0),0,m-1);return o}
+function cleanLook(l){l=upLook(l&&typeof l==='object'?l:{});const o={v:2};for(const[k,m]of[['sk',SKIN.length],['hs',HAIRS.length],['hc',HAIRC.length],['of',OUTFITS.length],['c1',CLOTH.length],['c2',CLOTH.length],['sh',SHOES.length],['sc',CLOTH.length],['ac',256],['ex',4],['ht',HATS.length],['ec',EYEC.length]])o[k]=clamp(Math.floor(+l[k]||0),0,m-1);return o}
 function onSrvPeers(ch){const seen=new Set();for(const p of ch.peers)if(p.sameTab)myPeer=p.peer;for(const p of ch.peers){if(p.sameTab){myPeer=p.peer;continue}const q=p.presence||{};if(typeof q.x!=='number'||typeof q.y!=='number')continue;seen.add(p.peer);
   const pr={n:String(q.n||'Friend').slice(0,16),l:cleanLook(q.l),x:clamp(q.x,0,W),y:clamp(q.y,0,H),d:clamp(q.d|0,0,3),s:clamp(q.s|0,0,5),e:clamp(q.e|0,0,5),g:String(q.g||'').slice(0,PW*PH*2),pt:Array.isArray(q.pt)?q.pt.filter(x=>PT[x]).slice(0,3):[]};
   let o=others.get(p.peer);if(!o){o={rx:pr.x,ry:pr.y,ph:0,say:null,sayAt:0,lastSy:''};others.set(p.peer,o)}o.pr=pr;
@@ -1029,7 +1030,7 @@ function renderMk(){const t=mkTab;$('#mkRows').innerHTML=`<div class="mtabs" rol
  :t===2?chipRow('Outfit','of',OUTFITS,'o')+swRow('Main colour','c1',CLOTH)+swRow('Second colour','c2',CLOTH)
  :t===3?chipRow('Shoes','sh',SHOES,'s')+swRow('Shoe colour','sc',CLOTH)
  :t===4?chipRow('Hat','ht',HATS,'h')+`<div class="opt"><b>Extras (tap to put on or take off)</b><div class="chips">${ACCS.map((n,i)=>!owns('a'+(1<<i))?'':`<button class="chip${draft.ac&(1<<i)?' on':''}" aria-pressed="${!!(draft.ac&(1<<i))}" data-acc="${1<<i}">${n}</button>`).join('')}</div></div>`
- :chipRow('Expression','ex',FACES))+(t>=2&&t<=4?`<p class="note">Get more clothes, hats and extras in the <b>Boutique</b> during the game. Free gift boxes every 3 hours!</p>`:'')}
+ :chipRow('Expression','ex',FACES)+swRow('Eye colour','ec',EYEC))+(t>=2&&t<=4?`<p class="note">Get more clothes, hats and extras in the <b>Boutique</b> during the game. Free gift boxes every 3 hours!</p>`:'')}
 $('#mkRows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.tab!=null)mkTab=+b.dataset.tab;else if(b.dataset.acc!=null)draft.ac^=+b.dataset.acc;else draft[b.dataset.k]=+b.dataset.v;renderMk()});
 $('#mkRand').onclick=()=>{const ow=(p,n)=>pick([...Array(n).keys()].filter(i=>owns(p+i)));draft=fitLook({v:2,sk:draft.sk,hs:ri(0,HAIRS.length-1),hc:ri(0,HAIRC.length-1),of:ow('o',OUTFITS.length),c1:ri(0,11),c2:ri(0,11),sh:ow('s',SHOES.length),sc:ri(0,11),ac:ri(0,255),ex:ri(0,3),ht:R()<.5?0:ow('h',HATS.length)});renderMk()};
 $('#mkReset').onclick=()=>{draft=Object.assign({},LOOK_G);pvCam={yaw:0,pitch:.12,zoom:1};renderMk()};
